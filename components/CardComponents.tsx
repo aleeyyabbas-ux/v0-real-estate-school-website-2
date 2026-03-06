@@ -53,19 +53,27 @@ export function CourseCard({
 
 interface ProjectCardProps {
   studentName: string
-  address: string
-  acquisition: string
-  construction: string
-  sold: string
+  street: string
+  cityState: string
+  acquisitionDate: string
+  acquisitionCost: string
+  constructionDate: string
+  constructionCost: string
+  soldDate: string
+  soldPrice: string
   image: string
 }
 
 export function ProjectCard({
   studentName,
-  address,
-  acquisition,
-  construction,
-  sold,
+  street,
+  cityState,
+  acquisitionDate,
+  acquisitionCost,
+  constructionDate,
+  constructionCost,
+  soldDate,
+  soldPrice,
   image,
 }: ProjectCardProps) {
   return (
@@ -80,19 +88,31 @@ export function ProjectCard({
       </div>
       <div className="p-4">
         <h3 className="font-display text-lg font-bold mb-2 group-hover:text-accent transition-colors">{studentName}</h3>
-        <p className="text-foreground/70 font-body text-xs mb-3 line-clamp-2">{address}</p>
+        <div className="text-foreground/70 font-body text-xs mb-3">
+          <p>{street}</p>
+          <p>{cityState}</p>
+        </div>
         <div className="space-y-2 font-body text-xs text-foreground/70">
-          <div className="flex justify-between">
+          <div className="flex justify-between items-start">
             <span>Acquisition:</span>
-            <span className="font-semibold text-foreground">{acquisition}</span>
+            <div className="text-right">
+              <div className="font-semibold text-foreground">{acquisitionDate}</div>
+              <div className="text-accent font-semibold">{acquisitionCost}</div>
+            </div>
           </div>
-          <div className="flex justify-between">
+          <div className="flex justify-between items-start">
             <span>Construction:</span>
-            <span className="font-semibold text-foreground">{construction}</span>
+            <div className="text-right">
+              <div className="font-semibold text-foreground">{constructionDate}</div>
+              <div className="text-accent font-semibold">{constructionCost}</div>
+            </div>
           </div>
-          <div className="flex justify-between">
+          <div className="flex justify-between items-start">
             <span>Sold:</span>
-            <span className="font-semibold text-accent">{sold}</span>
+            <div className="text-right">
+              <div className="font-semibold text-foreground">{soldDate}</div>
+              <div className="text-accent font-semibold">{soldPrice}</div>
+            </div>
           </div>
         </div>
       </div>
