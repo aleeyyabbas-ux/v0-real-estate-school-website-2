@@ -104,7 +104,7 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-12 md:py-16 bg-primary text-primary-foreground">
+      <section className="py-16 md:py-24 bg-primary text-primary-foreground">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-display text-2xl md:text-4xl font-bold mb-4">Ready to Transform Your Financial Future?</h2>
           <p className="font-body text-base mb-6 max-w-2xl mx-auto text-primary-foreground/90">
