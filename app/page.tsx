@@ -20,7 +20,7 @@ export default function Home() {
         title="Master Real Estate Investing & New Construction"
         subtitle="Learn from industry experts and transform your financial future. Build wealth through strategic real estate development and investments."
         cta1Text="Start Learning Today"
-        cta1Href="https://blackhausuniversity.kajabi.com"
+        cta1Href="https://blackhaus.kajabi.com"
         cta2Text="Explore Courses"
         cta2Href="/academy"
         backgroundImage="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&h=600&fit=crop"

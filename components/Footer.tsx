@@ -6,27 +6,33 @@ import { Mail, Linkedin, Twitter } from 'lucide-react'
 export function Footer() {
   return (
     <footer className="bg-primary text-primary-foreground">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
           <div>
-            <h3 className="font-display font-bold text-lg mb-2">Blackhaus University</h3>
-            <p className="font-body text-sm text-primary-foreground/80">
+            <div className="w-10 h-10 rounded-lg bg-accent/20 flex items-center justify-center mb-4">
+              <span className="font-display font-bold text-lg text-accent">B</span>
+            </div>
+            <h3 className="font-display font-bold text-lg mb-3">Blackhaus</h3>
+            <p className="font-body text-sm text-primary-foreground/80 leading-relaxed">
               Master real estate investing and new construction with industry experts.
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-display font-semibold mb-4">Quick Links</h4>
-            <div className="space-y-2 font-body text-sm">
-              <Link href="/academy" className="hover:text-accent transition-colors">
+            <h4 className="font-display font-semibold mb-6 text-base">Quick Links</h4>
+            <div className="space-y-3 font-body text-sm">
+              <Link href="/about" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
+                About
+              </Link>
+              <Link href="/academy" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
                 Academy
               </Link>
-              <Link href="/projects" className="block hover:text-accent transition-colors">
+              <Link href="/projects" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
                 Projects
               </Link>
-              <Link href="/blog" className="block hover:text-accent transition-colors">
+              <Link href="/blog" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
                 Blog
               </Link>
             </div>
@@ -34,12 +40,12 @@ export function Footer() {
 
           {/* Legal */}
           <div>
-            <h4 className="font-display font-semibold mb-4">Legal</h4>
-            <div className="space-y-2 font-body text-sm">
-              <Link href="/terms" className="hover:text-accent transition-colors">
+            <h4 className="font-display font-semibold mb-6 text-base">Legal</h4>
+            <div className="space-y-3 font-body text-sm">
+              <Link href="/terms" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
                 Terms & Conditions
               </Link>
-              <Link href="/faq" className="block hover:text-accent transition-colors">
+              <Link href="/faq" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
                 FAQ
               </Link>
             </div>
@@ -47,13 +53,14 @@ export function Footer() {
 
           {/* Social & Contact */}
           <div>
-            <h4 className="font-display font-semibold mb-4">Connect</h4>
-            <div className="flex gap-4">
+            <h4 className="font-display font-semibold mb-6 text-base">Connect</h4>
+            <div className="flex gap-4 mb-6">
               <a
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-accent transition-colors"
+                className="w-10 h-10 rounded-lg bg-primary-foreground/10 hover:bg-accent hover:text-primary flex items-center justify-center transition-all duration-300"
+                aria-label="LinkedIn"
               >
                 <Linkedin size={20} />
               </a>
@@ -61,17 +68,22 @@ export function Footer() {
                 href="https://twitter.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-accent transition-colors"
+                className="w-10 h-10 rounded-lg bg-primary-foreground/10 hover:bg-accent hover:text-primary flex items-center justify-center transition-all duration-300"
+                aria-label="Twitter"
               >
                 <Twitter size={20} />
               </a>
               <a
                 href="mailto:info@blackhaus.com"
-                className="hover:text-accent transition-colors"
+                className="w-10 h-10 rounded-lg bg-primary-foreground/10 hover:bg-accent hover:text-primary flex items-center justify-center transition-all duration-300"
+                aria-label="Email"
               >
                 <Mail size={20} />
               </a>
             </div>
+            <p className="font-body text-xs text-primary-foreground/70">
+              hello@blackhaus.com
+            </p>
           </div>
         </div>
 

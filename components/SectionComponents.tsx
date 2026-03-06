@@ -21,7 +21,7 @@ export function HeroSection({
   backgroundImage,
 }: HeroProps) {
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative w-full min-h-[calc(100vh-80px)] flex items-center justify-center overflow-hidden">
       {backgroundImage && (
         <div className="absolute inset-0">
           <Image
@@ -31,25 +31,31 @@ export function HeroSection({
             className="object-cover"
             priority
           />
-          <div className="absolute inset-0 bg-black/40" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/60" />
         </div>
       )}
 
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 text-balance">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20">
+        <div className="mb-6 inline-block">
+          <span className="inline-block bg-accent/20 text-accent px-4 py-2 rounded-full text-sm font-body font-semibold">
+            Welcome to Excellence
+          </span>
+        </div>
+        
+        <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 text-balance leading-tight">
           {title}
         </h1>
-        <p className="font-body text-lg md:text-xl text-white/90 mb-8 max-w-3xl mx-auto text-balance">
+        <p className="font-body text-lg md:text-xl text-white/90 mb-12 max-w-3xl mx-auto text-balance leading-relaxed">
           {subtitle}
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           {cta1Text && cta1Href && (
             <a
               href={cta1Href}
               target={cta1Href.startsWith('http') ? '_blank' : undefined}
               rel={cta1Href.startsWith('http') ? 'noopener noreferrer' : undefined}
-              className="bg-accent text-accent-foreground px-8 py-4 rounded-lg font-body font-semibold hover:bg-secondary transition-colors inline-block"
+              className="bg-accent text-accent-foreground px-8 py-4 rounded-lg font-body font-semibold hover:bg-accent/90 transition-all duration-300 inline-block shadow-lg hover:shadow-xl hover:scale-105"
             >
               {cta1Text}
             </a>
@@ -57,7 +63,7 @@ export function HeroSection({
           {cta2Text && cta2Href && (
             <Link
               href={cta2Href}
-              className="bg-white text-primary px-8 py-4 rounded-lg font-body font-semibold hover:bg-muted transition-colors inline-block"
+              className="bg-white/10 backdrop-blur-sm text-white px-8 py-4 rounded-lg font-body font-semibold hover:bg-white/20 transition-all duration-300 inline-block border border-white/20"
             >
               {cta2Text}
             </Link>
@@ -77,15 +83,15 @@ export function StatsSection() {
   ]
 
   return (
-    <section className="bg-primary text-primary-foreground py-16 md:py-24">
+    <section className="bg-gradient-to-r from-primary via-primary/95 to-primary text-primary-foreground py-20 md:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {stats.map((stat, idx) => (
-            <div key={idx} className="text-center">
-              <div className="font-display text-4xl md:text-5xl font-bold text-accent mb-2">
+            <div key={idx} className="text-center group">
+              <div className="font-display text-5xl md:text-6xl font-bold text-accent mb-3 group-hover:scale-110 transition-transform duration-300">
                 {stat.number}
               </div>
-              <p className="font-body text-primary-foreground/80">{stat.label}</p>
+              <p className="font-body text-primary-foreground/85 text-sm md:text-base">{stat.label}</p>
             </div>
           ))}
         </div>
@@ -119,21 +125,24 @@ export function FeatureSection() {
   ]
 
   return (
-    <section className="py-16 md:py-24 bg-background">
+    <section className="py-20 md:py-28 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="font-display text-3xl md:text-5xl font-bold mb-4">Why Choose Blackhaus University?</h2>
-          <p className="font-body text-lg text-foreground/70 max-w-2xl mx-auto">
-            We&apos;ve built the most comprehensive real estate education platform with proven results.
+        <div className="text-center mb-20">
+          <span className="inline-block bg-accent/10 text-accent px-4 py-2 rounded-full text-sm font-body font-semibold mb-4">
+            Why We&apos;re Different
+          </span>
+          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6">Why Choose Blackhaus University?</h2>
+          <p className="font-body text-lg text-foreground/70 max-w-2xl mx-auto leading-relaxed">
+            We&apos;ve built the most comprehensive real estate education platform with proven results and world-class instruction.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {features.map((feature, idx) => (
-            <div key={idx} className="bg-card p-8 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-              <div className="text-4xl mb-4">{feature.icon}</div>
-              <h3 className="font-display text-xl font-bold mb-3">{feature.title}</h3>
-              <p className="font-body text-foreground/70">{feature.description}</p>
+            <div key={idx} className="group bg-card p-8 rounded-xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 border border-border/50 hover:border-accent/30">
+              <div className="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">{feature.icon}</div>
+              <h3 className="font-display text-xl font-bold mb-3 text-foreground">{feature.title}</h3>
+              <p className="font-body text-foreground/70 leading-relaxed">{feature.description}</p>
             </div>
           ))}
         </div>
