@@ -65,14 +65,6 @@ export default function Projects() {
             </div>
           </div>
         </section>
-                  <h3 className="font-display text-2xl font-bold mb-2">{category.title}</h3>
-                  <p className="text-accent font-body font-semibold mb-3">{category.count}</p>
-                  <p className="font-body text-foreground/70">{category.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* Market Breakdown */}
         <section className="py-16 md:py-24 bg-card">
