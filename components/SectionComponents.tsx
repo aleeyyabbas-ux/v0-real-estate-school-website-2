@@ -35,17 +35,17 @@ export function HeroSection({
         </div>
       )}
 
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20">
-        <div className="mb-6 inline-block">
-          <span className="inline-block bg-accent/20 text-accent px-4 py-2 rounded-full text-sm font-body font-semibold">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-12">
+        <div className="mb-3 inline-block">
+          <span className="inline-block bg-accent/20 text-accent px-3 py-1 rounded-full text-xs font-body font-semibold">
             Welcome to Excellence
           </span>
         </div>
         
-        <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 text-balance leading-tight">
+        <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-3 text-balance leading-tight">
           {title}
         </h1>
-        <p className="font-body text-lg md:text-xl text-white/90 mb-12 max-w-3xl mx-auto text-balance leading-relaxed">
+        <p className="font-body text-lg md:text-xl text-white/90 mb-8 max-w-3xl mx-auto text-balance leading-relaxed">
           {subtitle}
         </p>
 
@@ -83,15 +83,15 @@ export function StatsSection() {
   ]
 
   return (
-    <section className="bg-gradient-to-r from-primary via-primary/95 to-primary text-primary-foreground py-20 md:py-28">
+    <section className="bg-gradient-to-r from-primary via-primary/95 to-primary text-primary-foreground py-12 md:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {stats.map((stat, idx) => (
             <div key={idx} className="text-center group">
-              <div className="font-display text-5xl md:text-6xl font-bold text-accent mb-3 group-hover:scale-110 transition-transform duration-300">
+              <div className="font-display text-4xl md:text-5xl font-bold text-accent mb-2 group-hover:scale-110 transition-transform duration-300">
                 {stat.number}
               </div>
-              <p className="font-body text-primary-foreground/85 text-sm md:text-base">{stat.label}</p>
+              <p className="font-body text-primary-foreground/85 text-xs md:text-sm">{stat.label}</p>
             </div>
           ))}
         </div>
@@ -125,24 +125,24 @@ export function FeatureSection() {
   ]
 
   return (
-    <section className="py-20 md:py-28 bg-background">
+    <section className="py-12 md:py-16 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-20">
-          <span className="inline-block bg-accent/10 text-accent px-4 py-2 rounded-full text-sm font-body font-semibold mb-4">
+        <div className="text-center mb-12">
+          <span className="inline-block bg-accent/10 text-accent px-3 py-1 rounded-full text-xs font-body font-semibold mb-3">
             Why We&apos;re Different
           </span>
-          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6">Why Choose Blackhaus University?</h2>
-          <p className="font-body text-lg text-foreground/70 max-w-2xl mx-auto leading-relaxed">
+          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Why Choose Blackhaus University?</h2>
+          <p className="font-body text-base text-foreground/70 max-w-2xl mx-auto leading-relaxed">
             We&apos;ve built the most comprehensive real estate education platform with proven results and world-class instruction.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {features.map((feature, idx) => (
-            <div key={idx} className="group bg-card p-8 rounded-xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 border border-border/50 hover:border-accent/30">
-              <div className="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">{feature.icon}</div>
-              <h3 className="font-display text-xl font-bold mb-3 text-foreground">{feature.title}</h3>
-              <p className="font-body text-foreground/70 leading-relaxed">{feature.description}</p>
+            <div key={idx} className="group bg-card p-5 rounded-xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-border/50 hover:border-accent/30">
+              <div className="text-4xl mb-3 group-hover:scale-110 transition-transform duration-300">{feature.icon}</div>
+              <h3 className="font-display text-lg font-bold mb-2 text-foreground">{feature.title}</h3>
+              <p className="font-body text-sm text-foreground/70 leading-relaxed">{feature.description}</p>
             </div>
           ))}
         </div>

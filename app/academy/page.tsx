@@ -13,19 +13,19 @@ export default function Academy() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="bg-primary text-primary-foreground py-16 md:py-24">
+      <section className="bg-primary text-primary-foreground py-12 md:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-balance">
+          <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold mb-3 text-balance">
             Blackhaus Academy
           </h1>
-          <p className="font-body text-lg md:text-xl text-primary-foreground/90 max-w-2xl mb-8">
+          <p className="font-body text-base md:text-lg text-primary-foreground/90 max-w-2xl mb-6">
             Comprehensive real estate education from beginner fundamentals to advanced development strategies.
           </p>
           <a
-            href="https://blackhausuniversity.kajabi.com"
+            href="https://blackhaus.kajabi.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-accent text-accent-foreground px-8 py-4 rounded-lg font-body font-semibold hover:bg-secondary transition-colors inline-block"
+            className="bg-accent text-accent-foreground px-6 py-3 rounded-lg font-body font-semibold hover:bg-secondary transition-colors inline-block text-sm"
           >
             Start Learning Today
           </a>
@@ -34,17 +34,17 @@ export default function Academy() {
 
       <main className="flex-1">
         {/* Curriculum Overview */}
-        <section className="py-16 md:py-24 bg-background">
+        <section className="py-12 md:py-16 bg-background">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-12">Our Curriculum</h2>
+            <h2 className="font-display text-2xl md:text-3xl font-bold mb-8">Our Curriculum</h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
               <div>
-                <h3 className="font-display text-2xl font-bold mb-4">🎓 For Beginners</h3>
-                <p className="font-body text-foreground/70 mb-4">
+                <h3 className="font-display text-xl font-bold mb-3">🎓 For Beginners</h3>
+                <p className="font-body text-sm text-foreground/70 mb-3">
                   Start from the ground up. Learn real estate investing fundamentals, market analysis, and property evaluation.
                 </p>
-                <ul className="space-y-2 font-body text-foreground/70">
+                <ul className="space-y-1 font-body text-sm text-foreground/70">
                   <li className="flex items-center gap-2">
                     <span className="text-accent">✓</span> Real Estate 101
                   </li>
@@ -57,11 +57,11 @@ export default function Academy() {
                 </ul>
               </div>
               <div>
-                <h3 className="font-display text-2xl font-bold mb-4">📈 For Intermediate Investors</h3>
-                <p className="font-body text-foreground/70 mb-4">
+                <h3 className="font-display text-xl font-bold mb-3">📈 For Intermediate Investors</h3>
+                <p className="font-body text-sm text-foreground/70 mb-3">
                   Ready to scale? Learn advanced strategies, market analysis, financing options, and deal structures.
                 </p>
-                <ul className="space-y-2 font-body text-foreground/70">
+                <ul className="space-y-1 font-body text-sm text-foreground/70">
                   <li className="flex items-center gap-2">
                     <span className="text-accent">✓</span> Advanced Investment Strategies
                   </li>
@@ -76,9 +76,9 @@ export default function Academy() {
             </div>
 
             {/* Testimonials */}
-            <div className="bg-card rounded-lg p-8 md:p-12 border border-border">
-              <h3 className="font-display text-2xl font-bold mb-8 text-center">What Students Say</h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="bg-card rounded-lg p-6 md:p-8 border border-border">
+              <h3 className="font-display text-xl font-bold mb-6 text-center">What Students Say</h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {[
                   {
                     name: "Marcus Johnson",
@@ -99,10 +99,10 @@ export default function Academy() {
                     role: "Entrepreneur",
                   },
                 ].map((testimonial, idx) => (
-                  <div key={idx} className="bg-background rounded-lg p-6">
-                    <p className="font-body text-foreground/70 mb-4 italic">"{testimonial.quote}"</p>
-                    <p className="font-body font-semibold">{testimonial.name}</p>
-                    <p className="font-body text-accent text-sm">{testimonial.role}</p>
+                  <div key={idx} className="bg-background rounded-lg p-4">
+                    <p className="font-body text-sm text-foreground/70 mb-3 italic">"{testimonial.quote}"</p>
+                    <p className="font-body font-semibold text-sm">{testimonial.name}</p>
+                    <p className="font-body text-accent text-xs">{testimonial.role}</p>
                   </div>
                 ))}
               </div>
@@ -111,10 +111,10 @@ export default function Academy() {
         </section>
 
         {/* All Courses */}
-        <section className="py-16 md:py-24 bg-card">
+        <section className="py-12 md:py-16 bg-card">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-12">All Courses</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <h2 className="font-display text-2xl md:text-3xl font-bold mb-8">All Courses</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {coursesData.map(course => (
                 <CourseCard key={course.id} {...course} />
               ))}
@@ -123,11 +123,11 @@ export default function Academy() {
         </section>
 
         {/* How It Works */}
-        <section className="py-16 md:py-24 bg-background">
+        <section className="py-12 md:py-16 bg-background">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-12 text-center">How It Works</h2>
+            <h2 className="font-display text-2xl md:text-3xl font-bold mb-8 text-center">How It Works</h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
               {[
                 {
                   step: "1",
@@ -151,11 +151,11 @@ export default function Academy() {
                 },
               ].map((item, idx) => (
                 <div key={idx} className="text-center">
-                  <div className="w-16 h-16 bg-accent text-accent-foreground rounded-full flex items-center justify-center font-display text-2xl font-bold mx-auto mb-4">
+                  <div className="w-14 h-14 bg-accent text-accent-foreground rounded-full flex items-center justify-center font-display text-lg font-bold mx-auto mb-3">
                     {item.step}
                   </div>
-                  <h3 className="font-display text-xl font-bold mb-2">{item.title}</h3>
-                  <p className="font-body text-foreground/70">{item.description}</p>
+                  <h3 className="font-display text-base font-bold mb-2">{item.title}</h3>
+                  <p className="font-body text-xs text-foreground/70">{item.description}</p>
                 </div>
               ))}
             </div>
@@ -163,11 +163,11 @@ export default function Academy() {
         </section>
 
         {/* Enrollment Options */}
-        <section className="py-16 md:py-24 bg-card">
+        <section className="py-12 md:py-16 bg-card">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-12 text-center">Choose Your Path</h2>
+            <h2 className="font-display text-2xl md:text-3xl font-bold mb-8 text-center">Choose Your Path</h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[
                 {
                   name: "Individual Course",
