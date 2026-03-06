@@ -8,7 +8,7 @@ export const projectsData = [
     studentName: "Marcus Johnson",
     investmentReturn: "32%",
     completionDate: "2024",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500&h=300&fit=crop",
+    image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=500&h=300&fit=crop",
   },
   {
     id: 2,
@@ -19,7 +19,7 @@ export const projectsData = [
     studentName: "Sarah Chen",
     investmentReturn: "28%",
     completionDate: "2025",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500&h=300&fit=crop",
+    image: "https://images.unsplash.com/photo-1570129477492-45a003537e1f?w=500&h=300&fit=crop",
   },
   {
     id: 3,
@@ -30,7 +30,7 @@ export const projectsData = [
     studentName: "James Rodriguez",
     investmentReturn: "35%",
     completionDate: "2026",
-    image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&h=300&fit=crop",
+    image: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=500&h=300&fit=crop",
   },
   {
     id: 4,
@@ -41,7 +41,7 @@ export const projectsData = [
     studentName: "Emily Washington",
     investmentReturn: "30%",
     completionDate: "2025",
-    image: "https://images.unsplash.com/photo-1486329060214-20f6d2dc6e1a?w=500&h=300&fit=crop",
+    image: "https://images.unsplash.com/photo-1519643381401-61fa12d1643f?w=500&h=300&fit=crop",
   },
   {
     id: 5,
@@ -52,7 +52,7 @@ export const projectsData = [
     studentName: "David Kim",
     investmentReturn: "26%",
     completionDate: "2024",
-    image: "https://images.unsplash.com/photo-1486325212027-8081e485255e?w=500&h=300&fit=crop",
+    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=500&h=300&fit=crop",
   },
   {
     id: 6,
@@ -63,6 +63,6 @@ export const projectsData = [
     studentName: "Jessica Martinez",
     investmentReturn: "38%",
     completionDate: "2026",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500&h=300&fit=crop",
+    image: "https://images.unsplash.com/photo-1564078369132-afc75457e8c6?w=500&h=300&fit=crop",
   },
 ]

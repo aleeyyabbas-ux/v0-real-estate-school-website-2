@@ -23,7 +23,7 @@ export default function Home() {
         cta1Href="https://blackhaus.kajabi.com"
         cta2Text="Explore Courses"
         cta2Href="/academy"
-        backgroundImage="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&h=600&fit=crop"
+        backgroundImage="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&h=600&fit=crop"
       />
 
       {/* Stats Section */}
