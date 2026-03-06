@@ -95,24 +95,15 @@ export function ProjectCard({
         <div className="space-y-2 font-body text-xs text-foreground/70">
           <div className="flex justify-between items-start">
             <span>Acquisition:</span>
-            <div className="text-right">
-              <div className="font-semibold text-foreground">{acquisitionDate}</div>
-              <div className="text-accent font-semibold">{acquisitionCost}</div>
-            </div>
+            <div className="text-accent font-semibold">{acquisitionCost}</div>
           </div>
           <div className="flex justify-between items-start">
             <span>Construction:</span>
-            <div className="text-right">
-              <div className="font-semibold text-foreground">{constructionDate}</div>
-              <div className="text-accent font-semibold">{constructionCost}</div>
-            </div>
+            <div className="text-accent font-semibold">{constructionCost}</div>
           </div>
           <div className="flex justify-between items-start">
             <span>Sold:</span>
-            <div className="text-right">
-              <div className="font-semibold text-foreground">{soldDate}</div>
-              <div className="text-accent font-semibold">{soldPrice}</div>
-            </div>
+            <div className="text-accent font-semibold">{soldPrice}</div>
           </div>
         </div>
       </div>
