@@ -15,11 +15,10 @@ export default function Projects() {
       <section className="bg-primary text-primary-foreground py-12 md:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold mb-3 text-balance">
-            Student Success Stories
+            Past and Current Student Projects
           </h1>
           <p className="font-body text-base md:text-lg text-primary-foreground/90 max-w-2xl">
-            Real students. Real projects. Real returns. See what&apos;s possible when you have the right education and
-            determination.
+            Real students. Real properties. Real results. See what our alumni have accomplished.
           </p>
         </div>
       </section>
@@ -38,106 +37,34 @@ export default function Projects() {
           </div>
         </section>
 
-        {/* Project Details - Featured Project */}
-        <section className="py-12 md:py-16 bg-card">
+        {/* Project Categories */}
+        <section className="py-12 md:py-16 bg-background">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-2xl md:text-3xl font-bold mb-8">Featured Project</h2>
+            <h2 className="font-display text-2xl md:text-3xl font-bold mb-8 text-center">Our Success</h2>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-              <div>
-                <div className="relative w-full aspect-video bg-gradient-to-br from-primary/20 to-accent/20 rounded-lg overflow-hidden mb-4">
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="text-center">
-                      <div className="text-5xl mb-3">🏢</div>
-                      <p className="text-foreground/60 font-body text-sm">Riverside Luxury Condominiums</p>
-                    </div>
-                  </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                {
+                  stat: "120+",
+                  label: "Properties Developed",
+                },
+                {
+                  stat: "$500M+",
+                  label: "In Total Project Value",
+                },
+                {
+                  stat: "32%",
+                  label: "Average ROI",
+                },
+              ].map((item, idx) => (
+                <div key={idx} className="bg-card rounded-lg p-6 text-center hover:shadow-lg transition-shadow border border-border/50">
+                  <div className="font-display text-3xl font-bold text-accent mb-2">{item.stat}</div>
+                  <p className="font-body text-sm text-foreground/70">{item.label}</p>
                 </div>
-              </div>
-
-              <div>
-                <h3 className="font-display text-2xl font-bold mb-3">Riverside Luxury Condominiums</h3>
-
-                <div className="space-y-3 mb-6 font-body text-foreground/70 text-sm">
-                  <div>
-                    <p className="font-semibold text-foreground mb-1">Project Overview</p>
-                    <p>
-                      A 120-unit luxury condominium development in Austin, Texas featuring high-end finishes and premium
-                      amenities in a prime waterfront location. This project demonstrates how to capitalize on market demand
-                      for luxury residences in high-growth markets.
-                    </p>
-                  </div>
-
-                  <div className="pt-3 border-t border-border">
-                    <p className="font-semibold text-foreground mb-2">Key Metrics</p>
-                    <div className="grid grid-cols-2 gap-4">
-                      <div>
-                        <p className="text-muted-foreground text-xs">Investment Return</p>
-                        <p className="font-display font-bold text-xl text-accent">32%</p>
-                      </div>
-                      <div>
-                        <p className="text-muted-foreground text-xs">Location</p>
-                        <p className="font-display font-bold text-base">Austin, TX</p>
-                      </div>
-                      <div>
-                        <p className="text-muted-foreground text-sm">Units</p>
-                        <p className="font-display font-bold text-2xl">120</p>
-                      </div>
-                      <div>
-                        <p className="text-muted-foreground text-sm">Completion</p>
-                        <p className="font-display font-bold text-lg">2024</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="pt-4 border-t border-border">
-                    <p className="font-semibold text-foreground mb-2">Developer</p>
-                    <p>Marcus Johnson, Blackhaus University Student</p>
-                  </div>
-
-                  <div className="pt-4 border-t border-border">
-                    <p className="font-semibold text-foreground mb-2">Key Learnings</p>
-                    <ul className="space-y-2">
-                      <li>• Market timing and location selection are critical</li>
-                      <li>• Strong financing partnerships enable larger projects</li>
-                      <li>• Quality design and amenities justify premium pricing</li>
-                      <li>• Professional team assembly is essential for success</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </section>
-
-        {/* Project Categories */}
-        <section className="py-16 md:py-24 bg-background">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-12 text-center">Project Categories</h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {[
-                {
-                  title: "Residential",
-                  count: "2 Projects",
-                  description: "Single-family and multi-unit residential developments",
-                  icon: "🏘️",
-                },
-                {
-                  title: "Commercial",
-                  count: "2 Projects",
-                  description: "Office, retail, and mixed-use developments",
-                  icon: "🏢",
-                },
-                {
-                  title: "Mixed-Use",
-                  count: "2 Projects",
-                  description: "Integrated residential, commercial, and retail spaces",
-                  icon: "🌆",
-                },
-              ].map((category, idx) => (
-                <div key={idx} className="bg-card rounded-lg p-8 text-center hover:shadow-lg transition-shadow">
-                  <div className="text-5xl mb-4">{category.icon}</div>
                   <h3 className="font-display text-2xl font-bold mb-2">{category.title}</h3>
                   <p className="text-accent font-body font-semibold mb-3">{category.count}</p>
                   <p className="font-body text-foreground/70">{category.description}</p>

@@ -4,8 +4,9 @@ import Link from 'next/link'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
 import { HeroSection, StatsSection, FeatureSection } from '@/components/SectionComponents'
-import { CourseCard } from '@/components/CardComponents'
+import { CourseCard, ProjectCard } from '@/components/CardComponents'
 import { coursesData } from '@/lib/coursesData'
+import { projectsData } from '@/lib/projectsData'
 import { ArrowRight } from 'lucide-react'
 
 export default function Home() {
@@ -72,9 +73,9 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-end mb-8">
             <div>
-              <h2 className="font-display text-2xl md:text-4xl font-bold mb-2">Student Projects</h2>
+              <h2 className="font-display text-2xl md:text-4xl font-bold mb-2">Past and Current Student Projects</h2>
               <p className="font-body text-base text-foreground/70">
-                Real projects from real students. See what&apos;s possible.
+                Real students, real properties, real results.
               </p>
             </div>
             <Link
@@ -85,48 +86,9 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              {
-                title: "Riverside Luxury Condominiums",
-                description: "120-unit luxury development",
-                location: "Austin, TX",
-                return: "32%",
-                image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500&h=300&fit=crop",
-              },
-              {
-                title: "Downtown Tech Hub",
-                description: "250k sq ft mixed-use development",
-                location: "Denver, CO",
-                return: "28%",
-                image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500&h=300&fit=crop",
-              },
-              {
-                title: "Sunset Valley Community",
-                description: "85-home residential community",
-                location: "Dallas, TX",
-                return: "35%",
-                image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&h=300&fit=crop",
-              },
-            ].map((project, idx) => (
-              <div key={idx} className="bg-background rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow">
-                <div className="aspect-video bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="text-3xl mb-1">🏢</div>
-                    <p className="text-xs text-foreground/60 font-body">{project.image}</p>
-                  </div>
-                </div>
-                <div className="p-4">
-                  <h3 className="font-display text-base font-bold mb-1">{project.title}</h3>
-                  <p className="text-foreground/70 font-body text-xs mb-2">{project.description}</p>
-                  <div className="flex justify-between items-center">
-                    <span className="text-muted-foreground font-body text-xs">📍 {project.location}</span>
-                    <span className="bg-accent/10 text-accent px-2 py-1 rounded-full font-body text-xs font-semibold">
-                      {project.return} ROI
-                    </span>
-                  </div>
-                </div>
-              </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {projectsData.slice(0, 3).map(project => (
+              <ProjectCard key={project.id} {...project} />
             ))}
           </div>
 

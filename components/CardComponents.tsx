@@ -52,18 +52,20 @@ export function CourseCard({
 }
 
 interface ProjectCardProps {
-  title: string
-  description: string
-  location: string
-  status: string
+  studentName: string
+  address: string
+  acquisition: string
+  construction: string
+  sold: string
   image: string
 }
 
 export function ProjectCard({
-  title,
-  description,
-  location,
-  status,
+  studentName,
+  address,
+  acquisition,
+  construction,
+  sold,
   image,
 }: ProjectCardProps) {
   return (
@@ -71,20 +73,27 @@ export function ProjectCard({
       <div className="relative h-48 w-full overflow-hidden bg-gradient-to-br from-primary/10 to-accent/10">
         <Image
           src={image}
-          alt={title}
+          alt={studentName}
           fill
           className="object-cover group-hover:scale-110 transition-transform duration-500"
         />
-        <div className="absolute top-3 right-3 bg-accent text-accent-foreground px-3 py-1 rounded-full font-body text-xs font-semibold shadow-lg">
-          {status}
-        </div>
       </div>
       <div className="p-4">
-        <h3 className="font-display text-lg font-bold mb-1 line-clamp-2 group-hover:text-accent transition-colors">{title}</h3>
-        <p className="text-foreground/70 font-body text-xs mb-2 line-clamp-2">{description}</p>
-        <div className="flex items-center gap-2 text-muted-foreground font-body text-xs">
-          <span>📍</span>
-          {location}
+        <h3 className="font-display text-lg font-bold mb-2 group-hover:text-accent transition-colors">{studentName}</h3>
+        <p className="text-foreground/70 font-body text-xs mb-3 line-clamp-2">{address}</p>
+        <div className="space-y-2 font-body text-xs text-foreground/70">
+          <div className="flex justify-between">
+            <span>Acquisition:</span>
+            <span className="font-semibold text-foreground">{acquisition}</span>
+          </div>
+          <div className="flex justify-between">
+            <span>Construction:</span>
+            <span className="font-semibold text-foreground">{construction}</span>
+          </div>
+          <div className="flex justify-between">
+            <span>Sold:</span>
+            <span className="font-semibold text-accent">{sold}</span>
+          </div>
         </div>
       </div>
     </div>
