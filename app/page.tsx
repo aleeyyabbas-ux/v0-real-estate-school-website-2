@@ -22,18 +22,18 @@ export default function Home() {
         subtitle="Master the strategies that turn properties into profits. Learn from industry experts and join hundreds of successful real estate investors."
         cta1Text="Start Learning Today"
         cta1Href="https://blackhaus.kajabi.com"
-        cta2Text="View Our Programs"
+        cta2Text="View Our Self-Pacing Programs"
         cta2Href="/academy"
         backgroundImage="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&h=600&fit=crop"
       />
 
-      {/* Our Programs Section */}
+      {/* Our Self-Pacing Programs Section */}
       <section className="py-16 md:py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-3">Our Programs</h2>
+            <h2 className="font-display text-3xl md:text-4xl font-bold mb-3">Our Self-Pacing Programs</h2>
             <p className="font-body text-base text-foreground/70 max-w-2xl mx-auto">
-              Choose the program that fits your real estate investing goals and experience level
+              Choose the self-pacing program that fits your real estate investing goals and experience level
             </p>
           </div>
 
