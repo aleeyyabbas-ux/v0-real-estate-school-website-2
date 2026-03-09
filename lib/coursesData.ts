@@ -46,7 +46,7 @@ export const coursesData = [
   },
   {
     id: 6,
-    title: "Mastery Bundle",
+    title: "Bucks to Bricks (The Complete Edition)",
     description: "Complete mastery of real estate investing with both Buck to Bricks and Bricks to Bucks courses. From foundational investing to advanced construction development.",
     level: "Advanced",
     duration: "10 weeks",
