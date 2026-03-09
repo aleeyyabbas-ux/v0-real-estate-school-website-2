@@ -1,7 +1,9 @@
-'use client'
-
+import type { Metadata } from 'next'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
+import { generateMetadata as generatePageMetadata } from '@/lib/metadata'
+
+export const metadata: Metadata = generatePageMetadata('terms')
 
 export default function Terms() {
   return (

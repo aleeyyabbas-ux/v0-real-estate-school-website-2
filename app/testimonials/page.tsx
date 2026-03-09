@@ -1,11 +1,10 @@
+import type { Metadata } from 'next'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
 import { Star } from 'lucide-react'
+import { generateMetadata as generatePageMetadata } from '@/lib/metadata'
 
-export const metadata = {
-  title: 'Testimonials | Blackhaus University',
-  description: 'Read success stories from our students.',
-}
+export const metadata: Metadata = generatePageMetadata('testimonials')
 
 export default function TestimonialsPage() {
   const testimonials = [

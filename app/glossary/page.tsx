@@ -1,10 +1,9 @@
+import type { Metadata } from 'next'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
+import { generateMetadata as generatePageMetadata } from '@/lib/metadata'
 
-export const metadata = {
-  title: 'Glossary | Blackhaus University',
-  description: 'Real estate investment terminology and definitions.',
-}
+export const metadata: Metadata = generatePageMetadata('glossary')
 
 export default function GlossaryPage() {
   const terms = [

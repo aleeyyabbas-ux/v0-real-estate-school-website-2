@@ -1,11 +1,10 @@
+import type { Metadata } from 'next'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
 import Link from 'next/link'
+import { generateMetadata as generatePageMetadata } from '@/lib/metadata'
 
-export const metadata = {
-  title: 'Sitemap | Blackhaus University',
-  description: 'Site navigation and index of all pages.',
-}
+export const metadata: Metadata = generatePageMetadata('sitemap')
 
 export default function SitemapPage() {
   const sections = [

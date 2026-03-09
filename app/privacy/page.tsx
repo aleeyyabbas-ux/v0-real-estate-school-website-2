@@ -1,10 +1,9 @@
+import type { Metadata } from 'next'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
+import { generateMetadata as generatePageMetadata } from '@/lib/metadata'
 
-export const metadata = {
-  title: 'Privacy Policy | Blackhaus University',
-  description: 'Learn about how Blackhaus University protects your privacy and data.',
-}
+export const metadata: Metadata = generatePageMetadata('privacy')
 
 export default function PrivacyPage() {
   return (

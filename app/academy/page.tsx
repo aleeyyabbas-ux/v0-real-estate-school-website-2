@@ -1,11 +1,13 @@
-'use client'
-
+import type { Metadata } from 'next'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
 import { CourseCard } from '@/components/CardComponents'
 import { coursesData } from '@/lib/coursesData'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import { generateMetadata as generatePageMetadata } from '@/lib/metadata'
+
+export const metadata: Metadata = generatePageMetadata('academy')
 
 export default function Academy() {
   return (

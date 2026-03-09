@@ -1,5 +1,4 @@
-'use client'
-
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
@@ -8,6 +7,9 @@ import { CourseCard, ProjectCard } from '@/components/CardComponents'
 import { coursesData } from '@/lib/coursesData'
 import { projectsData } from '@/lib/projectsData'
 import { ArrowRight, CheckCircle } from 'lucide-react'
+import { generateMetadata as generatePageMetadata } from '@/lib/metadata'
+
+export const metadata: Metadata = generatePageMetadata('home')
 
 export default function Home() {
   const featuredCourses = coursesData.slice(0, 3)

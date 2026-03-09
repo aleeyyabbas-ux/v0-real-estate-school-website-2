@@ -1,15 +1,19 @@
-'use client'
-
+import type { Metadata } from 'next'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
 import { ProjectCard } from '@/components/CardComponents'
 import { projectsData } from '@/lib/projectsData'
+import { Breadcrumb } from '@/components/Breadcrumb'
 import Image from 'next/image'
+import { generateMetadata as generatePageMetadata } from '@/lib/metadata'
+
+export const metadata: Metadata = generatePageMetadata('projects')
 
 export default function Projects() {
   return (
     <div className="flex flex-col min-h-screen">
       <Navigation />
+      <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Student Projects' }]} />
 
       {/* Hero Section */}
       <section className="bg-primary text-primary-foreground py-12 md:py-16">

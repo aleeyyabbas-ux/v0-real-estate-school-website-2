@@ -1,11 +1,10 @@
+import type { Metadata } from 'next'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
 import { Mail, Phone, MapPin } from 'lucide-react'
+import { generateMetadata as generatePageMetadata } from '@/lib/metadata'
 
-export const metadata = {
-  title: 'Contact Us | Blackhaus University',
-  description: 'Get in touch with Blackhaus University for inquiries and support.',
-}
+export const metadata: Metadata = generatePageMetadata('contact')
 
 export default function ContactPage() {
   return (

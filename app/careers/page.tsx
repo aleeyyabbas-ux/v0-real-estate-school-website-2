@@ -1,11 +1,10 @@
+import type { Metadata } from 'next'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
 import { MapPin, Briefcase } from 'lucide-react'
+import { generateMetadata as generatePageMetadata } from '@/lib/metadata'
 
-export const metadata = {
-  title: 'Careers | Blackhaus University',
-  description: 'Join our team and help educate the next generation of real estate investors.',
-}
+export const metadata: Metadata = generatePageMetadata('careers')
 
 export default function CareersPage() {
   const jobs = [

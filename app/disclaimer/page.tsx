@@ -1,10 +1,9 @@
+import type { Metadata } from 'next'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
+import { generateMetadata as generatePageMetadata } from '@/lib/metadata'
 
-export const metadata = {
-  title: 'Disclaimer | Blackhaus University',
-  description: 'Important disclaimers regarding real estate investment education.',
-}
+export const metadata: Metadata = generatePageMetadata('disclaimer')
 
 export default function DisclaimerPage() {
   return (

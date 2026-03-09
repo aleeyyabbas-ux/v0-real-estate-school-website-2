@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Playfair_Display, Lato } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { BackToTop } from '@/components/BackToTop'
 import './globals.css'
 
 const playfair = Playfair_Display({ 
@@ -58,6 +59,7 @@ export default function RootLayout({
     <html lang="en" className={`${playfair.variable} ${lato.variable}`} suppressHydrationWarning>
       <body className="font-body antialiased bg-background text-foreground">
         {children}
+        <BackToTop />
         <Analytics />
       </body>
     </html>

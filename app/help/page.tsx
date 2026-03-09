@@ -1,11 +1,10 @@
+import type { Metadata } from 'next'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
 import { ChevronDown } from 'lucide-react'
+import { generateMetadata as generatePageMetadata } from '@/lib/metadata'
 
-export const metadata = {
-  title: 'Help Center | Blackhaus University',
-  description: 'Find answers to common questions and get support.',
-}
+export const metadata: Metadata = generatePageMetadata('help')
 
 export default function HelpPage() {
   const faqs = [
