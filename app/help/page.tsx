@@ -48,14 +48,14 @@ export default function HelpPage() {
             </p>
           </div>
 
-          <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {faqs.map((faq, idx) => (
-              <details key={idx} className="bg-card rounded-lg border border-border/50 overflow-hidden group">
+              <details key={idx} className="bg-card rounded-lg border border-border/50 overflow-hidden group hover:border-accent/30 transition-colors">
                 <summary className="flex items-center justify-between px-6 py-4 cursor-pointer hover:bg-background/50 transition-colors font-body font-semibold text-foreground">
                   {faq.question}
-                  <ChevronDown className="text-accent group-open:rotate-180 transition-transform" size={20} />
+                  <ChevronDown className="text-accent group-open:rotate-180 transition-transform flex-shrink-0" size={20} />
                 </summary>
-                <div className="px-6 pb-4 font-body text-foreground/70 border-t border-border/50">
+                <div className="px-6 pb-4 font-body text-sm text-foreground/70 border-t border-border/50">
                   {faq.answer}
                 </div>
               </details>

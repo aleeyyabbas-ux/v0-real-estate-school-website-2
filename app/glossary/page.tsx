@@ -63,11 +63,11 @@ export default function GlossaryPage() {
             </p>
           </div>
 
-          <div className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {terms.map((item, idx) => (
-              <div key={idx} className="bg-card rounded-lg p-6 border border-border/50">
-                <h3 className="font-display font-bold text-xl text-accent mb-2">{item.term}</h3>
-                <p className="font-body text-foreground/80">{item.definition}</p>
+              <div key={idx} className="bg-card rounded-lg p-6 border border-border/50 hover:border-accent/30 transition-colors">
+                <h3 className="font-display font-bold text-lg text-accent mb-2">{item.term}</h3>
+                <p className="font-body text-sm text-foreground/80">{item.definition}</p>
               </div>
             ))}
           </div>
