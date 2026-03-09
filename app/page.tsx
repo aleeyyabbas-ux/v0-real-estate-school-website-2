@@ -24,8 +24,6 @@ export default function Home() {
         subtitle="Master the strategies that turn properties into profits. Learn from industry experts and join hundreds of successful real estate investors."
         cta1Text="Start Learning Today"
         cta1Href="https://blackhaus.kajabi.com"
-        cta2Text="View Our Self-Pacing Programs"
-        cta2Href="/academy"
         backgroundImage="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&h=600&fit=crop"
       />
 
