@@ -1,10 +1,8 @@
 import type { Metadata } from 'next'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
-import { ProjectCard } from '@/components/CardComponents'
-import { projectsData } from '@/lib/projectsData'
 import { Breadcrumb } from '@/components/Breadcrumb'
-import Image from 'next/image'
+import { ProjectsListing } from '@/components/ProjectsListing'
 import { generateMetadata as generatePageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = generatePageMetadata('projects')
@@ -57,18 +55,8 @@ export default function Projects() {
           </div>
         </section>
 
-        {/* Featured Projects Grid */}
-        <section className="py-12 md:py-16 bg-background">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-              {projectsData.map(project => (
-                <div key={project.id} className="group">
-                  <ProjectCard {...project} />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* Projects Listing with Search & Filter */}
+        <ProjectsListing />
 
         {/* Project Categories */}
         <section className="py-12 md:py-16 bg-background">

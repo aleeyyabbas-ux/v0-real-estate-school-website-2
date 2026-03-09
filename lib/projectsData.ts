@@ -12,6 +12,9 @@ export const projectsData = [
     soldPrice: "$680,000",
     investmentReturn: "32%",
     image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=500&h=300&fit=crop",
+    category: "Web",
+    techStack: ["React", "Tailwind", "Next.js"],
+    featured: true,
   },
   {
     id: 2,
@@ -26,6 +29,9 @@ export const projectsData = [
     soldPrice: "$845,000",
     investmentReturn: "28%",
     image: "https://images.unsplash.com/photo-1570129477492-45a003537e1f?w=500&h=300&fit=crop",
+    category: "Mobile",
+    techStack: ["React Native", "Firebase", "TypeScript"],
+    featured: true,
   },
   {
     id: 3,
@@ -40,6 +46,9 @@ export const projectsData = [
     soldPrice: "$595,000",
     investmentReturn: "35%",
     image: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=500&h=300&fit=crop",
+    category: "Web",
+    techStack: ["Vue.js", "Node.js", "PostgreSQL"],
+    featured: false,
   },
   {
     id: 4,
@@ -54,6 +63,9 @@ export const projectsData = [
     soldPrice: "$805,000",
     investmentReturn: "30%",
     image: "https://images.unsplash.com/photo-1519643381401-61fa12d1643f?w=500&h=300&fit=crop",
+    category: "Design",
+    techStack: ["Figma", "Adobe XD", "Sketch"],
+    featured: false,
   },
   {
     id: 5,
@@ -68,6 +80,9 @@ export const projectsData = [
     soldPrice: "$635,000",
     investmentReturn: "26%",
     image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=500&h=300&fit=crop",
+    category: "Mobile",
+    techStack: ["Flutter", "Dart", "Firebase"],
+    featured: false,
   },
   {
     id: 6,
@@ -82,5 +97,8 @@ export const projectsData = [
     soldPrice: "$895,000",
     investmentReturn: "38%",
     image: "https://images.unsplash.com/photo-1564078369132-afc75457e8c6?w=500&h=300&fit=crop",
+    category: "Web",
+    techStack: ["React", "GraphQL", "Node.js"],
+    featured: false,
   },
 ]
