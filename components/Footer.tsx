@@ -6,7 +6,7 @@ export function Footer() {
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-8 mb-12">
           {/* Brand */}
           <div>
             <div className="w-10 h-10 rounded-lg bg-accent/20 flex items-center justify-center mb-4">
@@ -22,6 +22,9 @@ export function Footer() {
           <div>
             <h4 className="font-display font-semibold mb-6 text-base">Quick Links</h4>
             <div className="space-y-3 font-body text-sm">
+              <Link href="/" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
+                Home
+              </Link>
               <Link href="/about" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
                 About
               </Link>
@@ -29,10 +32,26 @@ export function Footer() {
                 Academy
               </Link>
               <Link href="/projects" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
-                Projects
+                Student Projects
               </Link>
               <Link href="/blog" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
                 Blog
+              </Link>
+            </div>
+          </div>
+
+          {/* Resources */}
+          <div>
+            <h4 className="font-display font-semibold mb-6 text-base">Resources</h4>
+            <div className="space-y-3 font-body text-sm">
+              <Link href="/help" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
+                Help Center
+              </Link>
+              <Link href="/glossary" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
+                Glossary
+              </Link>
+              <Link href="/contact" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
+                Contact Us
               </Link>
             </div>
           </div>
@@ -44,8 +63,27 @@ export function Footer() {
               <Link href="/terms" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
                 Terms & Conditions
               </Link>
-              <Link href="/faq" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
-                FAQ
+              <Link href="/privacy" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
+                Privacy Policy
+              </Link>
+              <Link href="/disclaimer" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
+                Disclaimer
+              </Link>
+            </div>
+          </div>
+
+          {/* Community */}
+          <div>
+            <h4 className="font-display font-semibold mb-6 text-base">Community</h4>
+            <div className="space-y-3 font-body text-sm">
+              <Link href="/testimonials" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
+                Testimonials
+              </Link>
+              <Link href="/careers" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
+                Careers
+              </Link>
+              <Link href="/sitemap" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
+                Sitemap
               </Link>
             </div>
           </div>
