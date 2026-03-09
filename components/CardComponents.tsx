@@ -34,18 +34,19 @@ export function CourseCard({
           <span className="text-xs font-body font-semibold text-accent bg-accent/15 px-2 py-1 rounded-full">
             {level}
           </span>
-          <span className="text-xs font-body text-muted-foreground bg-muted/50 px-2 py-1 rounded-full">⏱ {duration}</span>
         </div>
         <h3 className="font-display text-lg font-bold mb-2 line-clamp-2 group-hover:text-accent transition-colors">{title}</h3>
-        <p className="text-foreground/70 font-body text-xs mb-3 line-clamp-3">{description}</p>
-        <a
-          href={enrollUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-accent font-body font-semibold hover:gap-3 transition-all group/btn"
-        >
-          Enroll <ArrowRight size={16} className="group-hover/btn:translate-x-1 transition-transform" />
-        </a>
+        <p className="text-foreground/70 font-body text-xs mb-4 line-clamp-3">{description}</p>
+        <div className="flex justify-end">
+          <a
+            href={enrollUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-accent font-body font-semibold hover:gap-3 transition-all group/btn"
+          >
+            Enroll <ArrowRight size={16} className="group-hover/btn:translate-x-1 transition-transform" />
+          </a>
+        </div>
       </div>
     </div>
   )

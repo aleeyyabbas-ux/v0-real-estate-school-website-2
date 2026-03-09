@@ -1,7 +1,7 @@
 export const coursesData = [
   {
     id: 1,
-    title: "Real Estate Investing 101",
+    title: "Buck to Bricks (The Investors Edition)",
     description: "Master the fundamentals of real estate investing including market analysis, property evaluation, and investment strategies.",
     level: "Beginner",
     duration: "4 weeks",
