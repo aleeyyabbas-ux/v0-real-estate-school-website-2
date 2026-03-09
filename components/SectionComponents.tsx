@@ -36,12 +36,6 @@ export function HeroSection({
       )}
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-12">
-        <div className="mb-3 inline-block">
-          <span className="inline-block bg-accent/20 text-accent px-3 py-1 rounded-full text-xs font-body font-semibold">
-            Welcome to Excellence
-          </span>
-        </div>
-        
         <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-3 text-balance leading-tight">
           {title}
         </h1>

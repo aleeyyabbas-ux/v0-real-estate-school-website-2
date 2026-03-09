@@ -48,7 +48,7 @@ export default function Home() {
               href="/academy"
               className="inline-flex items-center gap-2 text-accent font-body font-semibold hover:gap-3 transition-all"
             >
-              Explore All Courses <ArrowRight size={18} />
+              Explore All Programs <ArrowRight size={18} />
             </Link>
           </div>
         </div>
