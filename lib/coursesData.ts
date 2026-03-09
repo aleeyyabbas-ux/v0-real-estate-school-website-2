@@ -10,8 +10,8 @@ export const coursesData = [
   },
   {
     id: 2,
-    title: "New Construction Development",
-    description: "Learn the complete process of new construction development from land acquisition to final sale.",
+    title: "Bricks to Bucks (The Builder's Edition)",
+    description: "Master the complete process of new construction development from land acquisition through construction to profitable sale.",
     level: "Intermediate",
     duration: "6 weeks",
     image: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=500&h=300&fit=crop",
@@ -46,11 +46,11 @@ export const coursesData = [
   },
   {
     id: 6,
-    title: "Property Management Mastery",
-    description: "Learn how to effectively manage properties and maximize returns through strategic operations and tenant relations.",
-    level: "Beginner",
-    duration: "3 weeks",
-    image: "https://images.unsplash.com/photo-1564078369132-afc75457e8c6?w=500&h=300&fit=crop",
+    title: "Mastery Bundle",
+    description: "Complete mastery of real estate investing with both Buck to Bricks and Bricks to Bucks courses. From foundational investing to advanced construction development.",
+    level: "Advanced",
+    duration: "10 weeks",
+    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=500&h=300&fit=crop",
     enrollUrl: "https://blackhaus.kajabi.com",
   },
 ]
