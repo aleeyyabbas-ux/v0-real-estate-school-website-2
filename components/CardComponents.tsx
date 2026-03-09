@@ -22,8 +22,8 @@ export function CourseCard({
   isMasteryBundle = false,
 }: CourseCardProps) {
   return (
-    <div className={`group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border ${isMasteryBundle ? 'border-accent/40 shadow-lg' : 'border-border/50 hover:border-accent/30'}`}>
-      <div className="relative h-48 w-full overflow-hidden bg-gradient-to-br from-primary/10 to-accent/10">
+    <div className={`group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border flex flex-col h-full ${isMasteryBundle ? 'border-accent/40 shadow-lg' : 'border-border/50 hover:border-accent/30'}`}>
+      <div className="relative h-48 w-full overflow-hidden bg-gradient-to-br from-primary/10 to-accent/10 flex-shrink-0">
         <Image
           src={image}
           alt={title}
@@ -36,15 +36,15 @@ export function CourseCard({
           </div>
         )}
       </div>
-      <div className="p-4">
-        <div className="flex items-center gap-2 mb-2 flex-wrap">
+      <div className="p-6 flex flex-col flex-grow">
+        <div className="flex items-center gap-2 mb-3 flex-wrap">
           <span className="text-xs font-body font-semibold text-accent bg-accent/15 px-2 py-1 rounded-full">
             {level}
           </span>
         </div>
-        <h3 className={`font-display font-bold mb-2 line-clamp-2 transition-colors ${isMasteryBundle ? 'text-xl text-accent' : 'text-lg group-hover:text-accent'}`}>{title}</h3>
-        <p className="text-foreground/70 font-body text-xs mb-4 line-clamp-3">{description}</p>
-        <div className="flex justify-end">
+        <h3 className={`font-display font-bold mb-3 line-clamp-2 transition-colors ${isMasteryBundle ? 'text-lg text-accent' : 'text-base group-hover:text-accent'}`}>{title}</h3>
+        <p className="text-foreground/70 font-body text-sm mb-6 line-clamp-3 flex-grow">{description}</p>
+        <div className="flex justify-end mt-auto">
           <a
             href={enrollUrl}
             target="_blank"
