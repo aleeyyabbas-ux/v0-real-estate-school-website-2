@@ -89,7 +89,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-primary-foreground/20 pt-8 text-center font-body text-sm text-primary-foreground/70">
+        <div className="border-t border-primary-foreground/20 pt-3 pb-2 text-center font-body text-sm text-primary-foreground/70">
           <p>&copy; {new Date().getFullYear()} Blackhaus University. All rights reserved.</p>
         </div>
       </div>
