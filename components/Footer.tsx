@@ -45,7 +45,7 @@ export function Footer() {
             <h4 className="font-display font-semibold mb-6 text-base">Resources</h4>
             <div className="space-y-3 font-body text-sm">
               <Link href="/help" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
-                Help Center
+                FAQ
               </Link>
               <Link href="/glossary" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
                 Glossary
