@@ -327,7 +327,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="py-8 md:py-12"></div>
+      <div className="py-2 md:py-4"></div>
 
       <Footer />
     </div>
