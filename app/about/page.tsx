@@ -113,39 +113,6 @@ export default function About() {
             </div>
           </div>
         </section>
-
-        {/* Impact Section */}
-        <section className="py-16 md:py-24 bg-primary text-primary-foreground">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-12 text-center">Our Impact</h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {[
-                {
-                  number: "5000+",
-                  label: "Students Educated",
-                  description: "Individuals who have completed our courses and courses",
-                },
-                {
-                  number: "$2.5B+",
-                  label: "Projects Developed",
-                  description: "Total value of student-led real estate projects",
-                },
-                {
-                  number: "45+",
-                  label: "Active Communities",
-                  description: "Students operating in markets across North America",
-                },
-              ].map((stat, idx) => (
-                <div key={idx} className="text-center">
-                  <div className="font-display text-5xl font-bold text-accent mb-3">{stat.number}</div>
-                  <h3 className="font-display text-xl font-bold mb-2">{stat.label}</h3>
-                  <p className="font-body text-primary-foreground/80">{stat.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
       </main>
 
       <Footer />
