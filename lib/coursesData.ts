@@ -18,15 +18,6 @@ export const coursesData = [
     enrollUrl: "https://blackhaus.kajabi.com",
   },
   {
-    id: 3,
-    title: "Advanced Investment Strategies",
-    description: "Explore advanced techniques including syndication, fix-and-flips, and multi-unit property management.",
-    level: "Advanced",
-    duration: "8 weeks",
-    image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=500&h=300&fit=crop",
-    enrollUrl: "https://blackhaus.kajabi.com",
-  },
-  {
     id: 6,
     title: "Bucks to Bricks (The Complete Edition)",
     description: "Complete mastery of real estate investing with both Buck to Bricks and Bricks to Bucks courses. From foundational investing to advanced construction development.",
