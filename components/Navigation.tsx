@@ -10,9 +10,8 @@ export function Navigation() {
   const links = [
     { href: '/', label: 'Home' },
     { href: '/academy', label: 'Academy' },
-    { href: '/projects', label: 'Featured Projects' },
+    { href: '/projects', label: 'Student Projects' },
     { href: '/blog', label: 'Blog' },
-    { href: '/faq', label: 'FAQ' },
   ]
 
   return (
