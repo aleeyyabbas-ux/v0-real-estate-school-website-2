@@ -24,6 +24,35 @@ export default function Projects() {
       </section>
 
       <main className="flex-1">
+        {/* Welcome & Signup Section */}
+        <section className="py-16 md:py-20 bg-card border-b border-border/50">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-8">
+              <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">Welcome to Our Community</h2>
+              <p className="font-body text-base text-foreground/70 mb-6">
+                Inspired by what you see? The students whose projects are showcased here all started as beginners with a desire 
+                to build wealth through real estate. You can do the same.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <a
+                  href="https://blackhausuniversity.kajabi.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-accent text-accent-foreground px-6 py-3 rounded-lg font-body font-semibold hover:bg-secondary transition-colors inline-block"
+                >
+                  Join Our Academy
+                </a>
+                <a
+                  href="/academy"
+                  className="border border-accent text-accent px-6 py-3 rounded-lg font-body font-semibold hover:bg-accent/10 transition-colors inline-block"
+                >
+                  View Our Programs
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Featured Projects Grid */}
         <section className="py-12 md:py-16 bg-background">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
