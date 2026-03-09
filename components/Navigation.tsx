@@ -41,15 +41,25 @@ export function Navigation() {
             ))}
           </div>
 
-          {/* CTA Button */}
-          <a
-            href="https://blackhausuniversity.kajabi.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:inline-block bg-accent text-accent-foreground px-6 py-2 rounded-lg font-body font-semibold hover:bg-secondary transition-colors text-sm"
-          >
-            Enroll Now
-          </a>
+          {/* Desktop Auth & CTA */}
+          <div className="hidden sm:flex items-center gap-3">
+            <a
+              href="https://blackhausuniversity.kajabi.com/login"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground hover:text-accent transition-colors font-body font-semibold text-sm px-4 py-2"
+            >
+              Sign In
+            </a>
+            <a
+              href="https://blackhausuniversity.kajabi.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-accent text-accent-foreground px-6 py-2 rounded-lg font-body font-semibold hover:bg-secondary transition-colors text-sm"
+            >
+              Enroll Now
+            </a>
+          </div>
 
           {/* Mobile Menu Button */}
           <button
@@ -74,14 +84,24 @@ export function Navigation() {
                 {link.label}
               </Link>
             ))}
-            <a
-              href="https://blackhausuniversity.kajabi.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block bg-accent text-accent-foreground px-4 py-2 rounded-lg font-body font-semibold hover:bg-secondary transition-colors text-sm text-center mt-4"
-            >
-              Enroll Now
-            </a>
+            <div className="flex gap-2 mt-4 pt-4 border-t border-border">
+              <a
+                href="https://blackhausuniversity.kajabi.com/login"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 text-center text-foreground hover:text-accent transition-colors px-4 py-2 rounded-lg font-body font-semibold text-sm border border-accent"
+              >
+                Sign In
+              </a>
+              <a
+                href="https://blackhausuniversity.kajabi.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 bg-accent text-accent-foreground px-4 py-2 rounded-lg font-body font-semibold hover:bg-secondary transition-colors text-sm text-center"
+              >
+                Enroll Now
+              </a>
+            </div>
           </div>
         )}
       </div>
