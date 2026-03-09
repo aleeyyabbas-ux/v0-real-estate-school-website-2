@@ -15,11 +15,15 @@ export function Navigation() {
   ]
 
   return (
-    <nav className="sticky top-0 z-50 bg-white border-b border-border shadow-sm">
+    <nav className="sticky top-0 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-border/40 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2">
+          <Link 
+            href="/" 
+            className="flex items-center gap-2 hover:opacity-80 transition-opacity"
+            aria-label="Blackhaus University home"
+          >
             <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
               <span className="text-primary-foreground font-display font-bold text-lg">B</span>
             </div>
@@ -34,7 +38,7 @@ export function Navigation() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-foreground hover:text-accent transition-colors font-body text-sm font-medium relative group"
+                className="text-foreground hover:text-accent transition-all font-body text-sm font-medium relative group"
               >
                 {link.label}
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300"></span>
@@ -48,7 +52,7 @@ export function Navigation() {
               href="https://blackhausuniversity.kajabi.com/login"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-foreground hover:text-accent transition-colors font-body font-semibold text-sm px-4 py-2"
+              className="text-foreground hover:text-accent transition-all font-body font-semibold text-sm px-4 py-2 hover:bg-accent/10 rounded-lg duration-200"
             >
               Sign In
             </a>
@@ -56,7 +60,7 @@ export function Navigation() {
               href="https://blackhausuniversity.kajabi.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-accent text-accent-foreground px-6 py-2 rounded-lg font-body font-semibold hover:bg-secondary transition-colors text-sm"
+              className="bg-accent text-accent-foreground px-6 py-2 rounded-lg font-body font-semibold hover:bg-secondary transition-all duration-200 hover:shadow-lg hover:scale-105"
             >
               Enroll Now
             </a>
@@ -65,8 +69,9 @@ export function Navigation() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2"
-            aria-label="Toggle menu"
+            className="md:hidden p-2 hover:bg-accent/10 rounded-lg transition-colors duration-200"
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isOpen}
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -74,23 +79,23 @@ export function Navigation() {
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="md:hidden pb-4 space-y-2 border-t border-border pt-4">
+          <div className="md:hidden pb-4 space-y-2 border-t border-border/40 pt-4 animate-in fade-in slide-in-from-top-2">
             {links.map(link => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="block text-foreground hover:text-accent transition-colors py-2 font-body text-sm"
+                className="block text-foreground hover:text-accent hover:bg-accent/10 transition-all py-2 px-3 rounded-lg font-body text-sm duration-200"
                 onClick={() => setIsOpen(false)}
               >
                 {link.label}
               </Link>
             ))}
-            <div className="flex gap-2 mt-4 pt-4 border-t border-border">
+            <div className="flex gap-2 mt-4 pt-4 border-t border-border/40">
               <a
                 href="https://blackhausuniversity.kajabi.com/login"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 text-center text-foreground hover:text-accent transition-colors px-4 py-2 rounded-lg font-body font-semibold text-sm border border-accent"
+                className="flex-1 text-center text-foreground hover:text-accent transition-all px-4 py-2 rounded-lg font-body font-semibold text-sm border border-accent hover:bg-accent/10 duration-200"
               >
                 Sign In
               </a>
@@ -98,7 +103,7 @@ export function Navigation() {
                 href="https://blackhausuniversity.kajabi.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 bg-accent text-accent-foreground px-4 py-2 rounded-lg font-body font-semibold hover:bg-secondary transition-colors text-sm text-center"
+                className="flex-1 bg-accent text-accent-foreground px-4 py-2 rounded-lg font-body font-semibold hover:bg-secondary transition-all text-sm text-center hover:shadow-lg duration-200"
               >
                 Enroll Now
               </a>

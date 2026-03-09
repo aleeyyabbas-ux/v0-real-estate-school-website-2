@@ -18,36 +18,61 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <Navigation />
 
-      {/* Hero Section with Gold Accent Text */}
-      <section className="relative w-full min-h-[calc(100vh-80px)] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&h=600&fit=crop"
-            alt="Hero background"
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/60" />
-        </div>
+      {/* Hero Section with Gold Accent Text & Mesh Gradient */}
+      <section className="relative w-full min-h-[calc(100vh-80px)] flex items-center justify-center overflow-hidden bg-gradient-to-br from-primary via-primary to-primary/95">
+        {/* Animated Mesh Gradient Background */}
+        <div className="absolute inset-0 mesh-gradient opacity-20"></div>
+        
+        {/* Decorative Elements */}
+        <div className="absolute top-20 left-10 w-72 h-72 bg-accent/10 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-20 right-10 w-72 h-72 bg-primary/50 rounded-full blur-3xl animate-pulse delay-700"></div>
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-12">
-          <h1 className="font-display text-6xl md:text-7xl lg:text-8xl font-bold text-white mb-4 text-balance leading-tight">
+          <div className="inline-block mb-6 animate-in fade-in slide-in-from-top-4 duration-700">
+            <span className="bg-accent/20 text-accent px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider">
+              Trusted by 5000+ Investors
+            </span>
+          </div>
+          
+          <h1 className="font-display text-6xl md:text-7xl lg:text-8xl font-bold text-white mb-6 text-balance leading-tight animate-in fade-in slide-in-from-top-8 duration-700 fill-mode-both" style={{ animationDelay: '100ms' }}>
             <span className="text-accent">Invest</span> in your future,<br/>
             <span className="text-accent">Starting building</span> today.
           </h1>
-          <p className="font-body text-lg md:text-xl text-white/90 mb-10 max-w-3xl mx-auto text-balance leading-relaxed">
-            Master the strategies that turn properties into profits. Learn from industry experts and join hundreds of successful real estate investors.
+          
+          <p className="font-body text-lg md:text-xl text-white/90 mb-12 max-w-3xl mx-auto text-balance leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-both" style={{ animationDelay: '200ms' }}>
+            Master the 6-step methodology trusted by successful real estate investors. Learn from industry experts and join a thriving community across North America.
           </p>
 
-          <a
-            href="https://blackhaus.kajabi.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-accent text-accent-foreground px-8 py-4 rounded-lg font-body font-semibold hover:bg-accent/90 transition-all duration-300 inline-block shadow-lg hover:shadow-xl hover:scale-105"
-          >
-            Begin your journey today
-          </a>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-both" style={{ animationDelay: '300ms' }}>
+            <a
+              href="https://blackhaus.kajabi.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-accent text-accent-foreground px-8 py-4 rounded-lg font-body font-semibold hover:bg-secondary hover:shadow-xl hover:scale-105 transition-all duration-300 inline-block shadow-lg"
+            >
+              Begin your journey today
+            </a>
+            <Link
+              href="/academy"
+              className="border-2 border-accent/50 text-white px-8 py-4 rounded-lg font-body font-semibold hover:bg-accent/10 hover:border-accent transition-all duration-300 inline-block"
+            >
+              Explore Programs
+            </Link>
+          </div>
+
+          {/* Stats Row */}
+          <div className="mt-16 pt-12 border-t border-white/20 grid grid-cols-3 gap-8 animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-both" style={{ animationDelay: '400ms' }}>
+            {[
+              { stat: '5000+', label: 'Students' },
+              { stat: '$2.5B+', label: 'Projects' },
+              { stat: '45+', label: 'Communities' }
+            ].map((item, idx) => (
+              <div key={idx}>
+                <div className="font-display text-3xl md:text-4xl font-bold text-accent">{item.stat}</div>
+                <div className="font-body text-xs md:text-sm text-white/70">{item.label}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
