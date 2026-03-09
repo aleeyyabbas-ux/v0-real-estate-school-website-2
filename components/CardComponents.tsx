@@ -9,6 +9,7 @@ interface CourseCardProps {
   duration: string
   image: string
   enrollUrl: string
+  isMasteryBundle?: boolean
 }
 
 export function CourseCard({
@@ -18,9 +19,10 @@ export function CourseCard({
   duration,
   image,
   enrollUrl,
+  isMasteryBundle = false,
 }: CourseCardProps) {
   return (
-    <div className="group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-border/50 hover:border-accent/30">
+    <div className={`group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border ${isMasteryBundle ? 'border-accent/40 shadow-lg' : 'border-border/50 hover:border-accent/30'}`}>
       <div className="relative h-48 w-full overflow-hidden bg-gradient-to-br from-primary/10 to-accent/10">
         <Image
           src={image}
@@ -28,6 +30,11 @@ export function CourseCard({
           fill
           className="object-cover group-hover:scale-110 transition-transform duration-500"
         />
+        {isMasteryBundle && (
+          <div className="absolute top-3 right-3 bg-accent text-accent-foreground px-3 py-1 rounded-full font-body text-xs font-bold">
+            PREMIUM
+          </div>
+        )}
       </div>
       <div className="p-4">
         <div className="flex items-center gap-2 mb-2 flex-wrap">
@@ -35,7 +42,7 @@ export function CourseCard({
             {level}
           </span>
         </div>
-        <h3 className="font-display text-lg font-bold mb-2 line-clamp-2 group-hover:text-accent transition-colors">{title}</h3>
+        <h3 className={`font-display font-bold mb-2 line-clamp-2 transition-colors ${isMasteryBundle ? 'text-xl text-accent' : 'text-lg group-hover:text-accent'}`}>{title}</h3>
         <p className="text-foreground/70 font-body text-xs mb-4 line-clamp-3">{description}</p>
         <div className="flex justify-end">
           <a

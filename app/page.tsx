@@ -39,7 +39,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             {featuredCourses.map(course => (
-              <CourseCard key={course.id} {...course} />
+              <CourseCard key={course.id} {...course} isMasteryBundle={course.id === 6} />
             ))}
           </div>
 

@@ -116,7 +116,7 @@ export default function Academy() {
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-8">All Courses</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {coursesData.map(course => (
-                <CourseCard key={course.id} {...course} />
+                <CourseCard key={course.id} {...course} isMasteryBundle={course.id === 6} />
               ))}
             </div>
           </div>
