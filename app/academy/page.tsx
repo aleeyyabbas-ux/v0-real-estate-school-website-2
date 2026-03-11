@@ -142,69 +142,6 @@ export default function Academy() {
           </div>
         </section>
 
-        {/* Pricing Section */}
-        <section className="py-16 md:py-24 bg-primary text-primary-foreground">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <h2 className="font-display text-3xl md:text-4xl font-bold mb-3">Flexible Pricing Options</h2>
-              <p className="font-body text-base text-primary-foreground/80 max-w-2xl mx-auto">
-                Choose the plan that works for you
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {[
-                {
-                  name: 'Single Course',
-                  price: '$297',
-                  description: 'One course with lifetime access',
-                  features: ['One course', 'Lifetime access', 'Video lessons', 'Downloadable resources']
-                },
-                {
-                  name: 'All-Access Pass',
-                  price: '$1,997',
-                  description: 'All courses + community + support',
-                  features: ['All 6 courses', 'Lifetime access', 'Community forum', 'Monthly group calls', 'Email support', 'Bonus materials'],
-                  featured: true
-                },
-                {
-                  name: 'VIP Mentorship',
-                  price: 'Custom',
-                  description: '1-on-1 coaching from experts',
-                  features: ['Everything in All-Access', '1-on-1 coaching', 'Project reviews', 'Direct mentor access', 'Exclusive events', 'Priority support']
-                }
-              ].map((plan, idx) => (
-                <div key={idx} className={`rounded-xl p-8 ${plan.featured ? 'bg-accent text-accent-foreground transform scale-105' : 'bg-primary-foreground/10 border border-primary-foreground/20'} transition-all`}>
-                  {plan.featured && (
-                    <div className="inline-block bg-accent-foreground/20 text-accent-foreground px-3 py-1 rounded-full text-xs font-semibold mb-3">
-                      Most Popular
-                    </div>
-                  )}
-                  <h3 className="font-display text-2xl font-bold mb-2">{plan.name}</h3>
-                  <div className={`font-display text-4xl font-bold mb-3 ${plan.featured ? '' : 'text-accent'}`}>{plan.price}</div>
-                  <p className={`font-body text-sm mb-6 ${plan.featured ? 'text-accent-foreground/90' : 'text-primary-foreground/80'}`}>{plan.description}</p>
-                  <ul className="space-y-2 mb-8">
-                    {plan.features.map((feature, fidx) => (
-                      <li key={fidx} className="flex items-center gap-2 font-body text-sm">
-                        <CheckCircle size={16} className="flex-shrink-0" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                  <a
-                    href="https://blackhaus.kajabi.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`w-full block text-center py-3 rounded-lg font-semibold transition-all ${plan.featured ? 'bg-accent-foreground text-accent hover:bg-accent-foreground/90' : 'border border-primary-foreground/30 hover:bg-primary-foreground/10'}`}
-                  >
-                    Choose Plan
-                  </a>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* FAQ Section */}
         <section className="py-16 md:py-24 bg-background">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
