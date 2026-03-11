@@ -113,35 +113,6 @@ export default function Academy() {
           </div>
         </section>
 
-        {/* Why Blackhaus Section */}
-        <section className="py-16 md:py-24 bg-background">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <h2 className="font-display text-3xl md:text-4xl font-bold mb-3">Why Choose Blackhaus Academy</h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              {[
-                { icon: Award, title: 'Expert Instructors', description: 'Learn from seasoned professionals with decades of real estate experience' },
-                { icon: Users, title: 'Active Community', description: 'Connect with thousands of like-minded investors across North America' },
-                { icon: TrendingUp, title: 'Proven Results', description: 'Students have closed deals totaling over $2.5 billion in value' },
-                { icon: CheckCircle, title: 'Lifetime Access', description: 'Enroll once and access updated content forever' }
-              ].map((item, idx) => {
-                const Icon = item.icon
-                return (
-                  <div key={idx} className="text-center">
-                    <div className="w-14 h-14 bg-accent/20 rounded-lg flex items-center justify-center mx-auto mb-4">
-                      <Icon className="text-accent" size={24} />
-                    </div>
-                    <h3 className="font-display font-bold mb-2">{item.title}</h3>
-                    <p className="font-body text-sm text-foreground/70">{item.description}</p>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-        </section>
-
         {/* Coaching & Mentoring Section */}
         <section className="py-16 md:py-24 bg-card">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -234,6 +205,35 @@ export default function Academy() {
                   </a>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Why Blackhaus Section */}
+        <section className="py-16 md:py-24 bg-background">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-12">
+              <h2 className="font-display text-3xl md:text-4xl font-bold mb-3">Why Choose Blackhaus Academy</h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+              {[
+                { icon: Award, title: 'Expert Instructors', description: 'Learn from seasoned professionals with decades of real estate experience' },
+                { icon: Users, title: 'Active Community', description: 'Connect with thousands of like-minded investors across North America' },
+                { icon: TrendingUp, title: 'Proven Results', description: 'Students have closed deals totaling over $2.5 billion in value' },
+                { icon: CheckCircle, title: 'Lifetime Access', description: 'Enroll once and access updated content forever' }
+              ].map((item, idx) => {
+                const Icon = item.icon
+                return (
+                  <div key={idx} className="text-center">
+                    <div className="w-14 h-14 bg-accent/20 rounded-lg flex items-center justify-center mx-auto mb-4">
+                      <Icon className="text-accent" size={24} />
+                    </div>
+                    <h3 className="font-display font-bold mb-2">{item.title}</h3>
+                    <p className="font-body text-sm text-foreground/70">{item.description}</p>
+                  </div>
+                )
+              })}
             </div>
           </div>
         </section>
