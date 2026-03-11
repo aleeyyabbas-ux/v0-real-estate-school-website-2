@@ -160,7 +160,8 @@ export default function Academy() {
                     'Bi-weekly private coaching calls',
                     'Project-specific guidance and support',
                     'Direct access to senior mentors'
-                  ]
+                  ],
+                  featured: true
                 }
               ].map((program, idx) => (
                 <div
