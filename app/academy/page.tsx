@@ -95,62 +95,6 @@ export default function Academy() {
       </section>
 
       <main className="flex-1">
-        {/* Learning Paths Section */}
-        <section className="py-16 md:py-24 bg-background">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <h2 className="font-display text-3xl md:text-4xl font-bold mb-3">Choose Your Learning Path</h2>
-              <p className="font-body text-base text-foreground/70 max-w-2xl mx-auto">
-                Tailored progression for investors at every level
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {[
-                {
-                  title: 'Beginner Path',
-                  description: 'Start your real estate journey with foundational knowledge',
-                  courses: ['Mental Preparation', 'Market Analysis', 'Property Evaluation'],
-                  icon: '🎯',
-                  color: 'from-accent/20 to-accent/5'
-                },
-                {
-                  title: 'Intermediate Path',
-                  description: 'Scale your portfolio with advanced strategies',
-                  courses: ['Financing Strategy', 'Project Execution', 'Exit Strategy'],
-                  icon: '📈',
-                  color: 'from-primary/20 to-primary/5',
-                  featured: true
-                },
-                {
-                  title: 'Master Path',
-                  description: 'Complete mastery of real estate investing',
-                  courses: ['All 6 Courses', 'Community Access', 'Coaching Calls'],
-                  icon: '👑',
-                  color: 'from-accent/20 to-accent/5'
-                }
-              ].map((path, idx) => (
-                <div key={idx} className={`bg-gradient-to-br ${path.color} rounded-xl p-8 border ${path.featured ? 'border-accent md:scale-105 shadow-lg' : 'border-border/50'} transition-all`}>
-                  <div className="text-3xl mb-3">{path.icon}</div>
-                  <h3 className="font-display text-xl font-bold mb-2">{path.title}</h3>
-                  <p className="font-body text-sm text-foreground/70 mb-6">{path.description}</p>
-                  <ul className="space-y-2 mb-6">
-                    {path.courses.map((course, cidx) => (
-                      <li key={cidx} className="flex items-center gap-2 font-body text-sm">
-                        <CheckCircle size={16} className="text-accent flex-shrink-0" />
-                        {course}
-                      </li>
-                    ))}
-                  </ul>
-                  <button className={`w-full py-2 rounded-lg font-semibold transition-all ${path.featured ? 'bg-accent text-accent-foreground hover:bg-secondary' : 'border border-accent text-accent hover:bg-accent/10'}`}>
-                    Get Started
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* All Courses Section */}
         <section id="courses" className="py-16 md:py-24 bg-card">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
