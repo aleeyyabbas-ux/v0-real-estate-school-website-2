@@ -147,8 +147,7 @@ export default function Academy() {
                     'Email support from coaches',
                     'Investment strategy review',
                     'Deal analysis and feedback'
-                  ],
-                  featured: true
+                  ]
                 },
                 {
                   title: '1-on-1 Mentorship',
