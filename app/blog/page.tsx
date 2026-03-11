@@ -1,12 +1,10 @@
-import type { Metadata } from 'next'
+'use client'
+
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
 import { BlogCard } from '@/components/CardComponents'
 import { blogPostsData } from '@/lib/blogData'
-import { generateMetadata as generatePageMetadata } from '@/lib/metadata'
 import { useState } from 'react'
-
-export const metadata: Metadata = generatePageMetadata('blog')
 
 export default function Blog() {
   const [selectedCategory, setSelectedCategory] = useState('All')
