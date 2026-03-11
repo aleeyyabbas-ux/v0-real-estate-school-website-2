@@ -142,6 +142,102 @@ export default function Academy() {
           </div>
         </section>
 
+        {/* Coaching & Mentoring Section */}
+        <section className="py-16 md:py-24 bg-card">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-12">
+              <h2 className="font-display text-3xl md:text-4xl font-bold mb-3">Coaching & Mentoring</h2>
+              <p className="font-body text-base text-foreground/70 max-w-2xl mx-auto">
+                Accelerate your success with personalized guidance from industry experts
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                {
+                  title: 'Community',
+                  price: '$4,999.00',
+                  description: 'Join our thriving investor community',
+                  features: [
+                    'Access to private community forum',
+                    'Monthly group coaching calls',
+                    'Exclusive networking events',
+                    'Resource library and templates',
+                    'Peer mentorship opportunities'
+                  ]
+                },
+                {
+                  title: 'Online Coaching',
+                  price: '$19,999.00',
+                  description: 'Structured guidance with group sessions',
+                  features: [
+                    'Everything in Community',
+                    'Weekly group coaching sessions',
+                    'Email support from coaches',
+                    'Investment strategy review',
+                    'Deal analysis and feedback'
+                  ],
+                  featured: true
+                },
+                {
+                  title: '1-on-1 Mentorship',
+                  price: '$39,999.00+',
+                  description: 'Premium personalized guidance',
+                  features: [
+                    'Everything in Online Coaching',
+                    'Dedicated 1-on-1 mentor relationship',
+                    'Bi-weekly private coaching calls',
+                    'Project-specific guidance and support',
+                    'Direct access to senior mentors'
+                  ]
+                }
+              ].map((program, idx) => (
+                <div
+                  key={idx}
+                  className={`rounded-xl p-8 transition-all border ${
+                    program.featured
+                      ? 'bg-gradient-to-br from-accent to-accent/90 text-accent-foreground border-accent shadow-xl md:scale-105'
+                      : 'bg-background border-border/50 hover:border-accent/30'
+                  }`}
+                >
+                  <h3 className="font-display text-2xl font-bold mb-2">{program.title}</h3>
+                  <div className={`font-display text-4xl font-bold mb-3 ${program.featured ? 'text-accent-foreground' : 'text-accent'}`}>
+                    {program.price}
+                  </div>
+                  <p className={`font-body text-sm mb-8 ${program.featured ? 'text-accent-foreground/90' : 'text-foreground/70'}`}>
+                    {program.description}
+                  </p>
+
+                  <ul className="space-y-3 mb-8">
+                    {program.features.map((feature, fidx) => (
+                      <li key={fidx} className="flex items-start gap-3 font-body text-sm">
+                        <CheckCircle
+                          size={18}
+                          className={`flex-shrink-0 mt-0.5 ${program.featured ? 'text-accent-foreground' : 'text-accent'}`}
+                        />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <a
+                    href="https://blackhaus.kajabi.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`w-full block text-center py-3 rounded-lg font-semibold transition-all duration-200 ${
+                      program.featured
+                        ? 'bg-accent-foreground text-accent hover:bg-accent-foreground/90 hover:shadow-lg'
+                        : 'border border-accent text-accent hover:bg-accent/10'
+                    }`}
+                  >
+                    Get Started
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* FAQ Section */}
         <section className="py-16 md:py-24 bg-background">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
