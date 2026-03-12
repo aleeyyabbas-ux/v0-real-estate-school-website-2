@@ -132,7 +132,6 @@ export function ProjectsListing() {
                       </div>
                     </div>
                     </motion.div>
-                  </motion.div>
                   </Link>
                 </motion.div>
               ))}
@@ -218,7 +217,6 @@ export function ProjectsListing() {
                       </div>
                     </div>
                     </motion.div>
-                  </motion.div>
                   </Link>
                 </motion.div>
               ))}
