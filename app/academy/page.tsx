@@ -66,7 +66,7 @@ export default function Academy() {
             <div className="order-1 lg:order-2 relative h-96 md:h-full min-h-96">
               <div className="absolute inset-0 bg-gradient-to-br from-accent/20 to-accent/5 rounded-2xl blur-3xl" />
               <div className="relative bg-gradient-to-br from-accent/30 to-accent/10 rounded-2xl p-8 backdrop-blur-sm border border-accent/20 flex flex-col justify-center">
-                <div className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="flex items-center gap-3">
                     <div className="w-3 h-3 rounded-full bg-accent" />
                     <span className="text-sm font-semibold">6-Step Proven Methodology</span>
