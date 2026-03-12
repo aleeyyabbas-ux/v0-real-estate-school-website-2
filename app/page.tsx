@@ -133,7 +133,7 @@ export default function Home() {
           <div className="text-center mb-12">
             <h2 className="font-display text-3xl md:text-4xl font-bold mb-3">Student Projects</h2>
             <p className="font-body text-base text-foreground/70 max-w-2xl mx-auto">
-              Real students. Real properties. Real success stories.
+              Real Students. Real Properties. Real Success Stories.
             </p>
           </div>
 
