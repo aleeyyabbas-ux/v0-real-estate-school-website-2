@@ -6,7 +6,17 @@ import { ProjectsListing } from '@/components/ProjectsListing'
 import { generateMetadata as generatePageMetadata } from '@/lib/metadata'
 
 export async function generateMetadata(): Promise<Metadata> {
-  return generatePageMetadata('projects')
+  const meta = {
+    title: 'Student Projects | Blackhaus University',
+    description: 'See real success stories from our students. Browse completed projects and property investments from Blackhaus University graduates.',
+    keywords: 'real estate projects, student success stories, property investments',
+  }
+  
+  return {
+    title: meta.title,
+    description: meta.description,
+    keywords: meta.keywords,
+  }
 }
 
 export default function Projects() {
