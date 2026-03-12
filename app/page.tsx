@@ -127,26 +127,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-16 md:py-24 bg-primary text-primary-foreground">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
-            <div>
-              <div className="font-display text-4xl md:text-5xl font-bold mb-2 text-accent">500+</div>
-              <p className="font-body text-lg">Successful Investors</p>
-            </div>
-            <div>
-              <div className="font-display text-4xl md:text-5xl font-bold mb-2 text-accent">$250M+</div>
-              <p className="font-body text-lg">Total Project Value</p>
-            </div>
-            <div>
-              <div className="font-display text-4xl md:text-5xl font-bold mb-2 text-accent">32%</div>
-              <p className="font-body text-lg">Average ROI</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Student Success Stories */}
       <section className="py-16 md:py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
