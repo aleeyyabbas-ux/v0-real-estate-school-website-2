@@ -175,10 +175,18 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            <div className="bg-gradient-to-br from-accent/10 to-primary/10 rounded-lg h-96 flex items-center justify-center">
-              <div className="text-center text-foreground/50">
-                <div className="text-6xl mb-2">🏠</div>
-                <p className="font-body">Your Real Estate Success Starts Here</p>
+            <div className="rounded-lg overflow-hidden shadow-lg">
+              <div className="relative w-full h-96 bg-black">
+                <iframe
+                  width="100%"
+                  height="100%"
+                  src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                  title="Your Real Estate Success Starts Here"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="w-full h-full"
+                />
               </div>
             </div>
           </div>
