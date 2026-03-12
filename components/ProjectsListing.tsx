@@ -25,23 +25,9 @@ const TECH_COLORS: Record<string, { bg: string; text: string }> = {
 }
 
 export function ProjectsListing() {
-  const [searchTerm, setSearchTerm] = useState('')
-
-  // Filter projects based on search
-  const filteredProjects = useMemo(() => {
-    return projectsData.filter(project => {
-      const matchesSearch =
-        project.studentName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        project.street.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        project.cityState.toLowerCase().includes(searchTerm.toLowerCase())
-
-      return matchesSearch
-    })
-  }, [searchTerm])
-
-  // Separate featured and regular projects
-  const featuredProjects = filteredProjects.filter(p => p.featured)
-  const regularProjects = filteredProjects.filter(p => !p.featured)
+  // No filtering needed - display all projects
+  const featuredProjects = projectsData.filter(p => p.featured)
+  const regularProjects = projectsData.filter(p => !p.featured)
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -66,20 +52,6 @@ export function ProjectsListing() {
   return (
     <div className="py-12 md:py-16 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Search Bar */}
-        <div className="mb-8">
-          <div className="relative">
-            <Search className="absolute left-4 top-3.5 text-foreground/50" size={20} />
-            <input
-              type="text"
-              placeholder="Search by student name, street, or city..."
-              value={searchTerm}
-              onChange={e => setSearchTerm(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 bg-card border border-border/50 rounded-lg font-body text-foreground placeholder:text-foreground/50 focus:outline-none focus:ring-2 focus:ring-accent transition-all"
-            />
-          </div>
-        </div>
-
         {/* Featured Projects Grid */}
         {featuredProjects.length > 0 && (
           <div className="mb-12">
