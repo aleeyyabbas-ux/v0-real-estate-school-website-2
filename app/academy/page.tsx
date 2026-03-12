@@ -127,48 +127,43 @@ export default function Academy() {
               {[
                 {
                   title: 'The BlackHaus Collective',
-                  subtitle: 'Online Community',
+                  subtitle: 'The Premier Digital Community Investment: $2,499.99',
                   price: '$2,499.99',
-                  description: 'Join our thriving investor community',
+                  description: 'Ideal For: Emerging developers and contractors looking to establish a solid foundation through expert resources and peer networking.',
                   features: [
-                    'Full access to the Mastery Bundle',
-                    'Discount to BlackHaus Master Builder Mobile App for 12 months',
-                    'Discount to BlackHaus Material Estimator Mobile App for 12 months',
-                    'Monthly interactive Lives with Mentors within the community'
+                    'The Mastery Bundle: Unrestricted access to our flagship digital training library, covering the essential pillars of the trade',
+                    'Monthly Mentor Intensives: Join interactive, live-streamed sessions with industry veterans to stay ahead of market shifts',
+                    'Exclusive Tech Incentives: Member-only preferred pricing for the BlackHaus Master Builder and Material Estimator mobile apps (12-month discount)',
+                    'The Collective Network: Entry into our private ecosystem of like-minded professionals for collaboration and insight-sharing'
                   ]
                 },
                 {
                   title: 'The BlackHaus Studio',
-                  subtitle: 'Live Interactive Sessions',
+                  subtitle: 'Advanced Strategic Oversight Investment: $14,999.99',
                   price: '$14,999.99',
-                  description: 'Structured guidance with group sessions',
+                  description: 'Ideal For: Active builders and investors who require consistent project validation, deal auditing, and expert instructional support.',
                   features: [
-                    'Full access to the Mastery Bundle and The BlackHaus Collective',
-                    'Bi-Monthly Zoom project walkthroughs',
-                    'Bi-Weekly Live Interactive Sessions',
-                    'Deal analysis and feedback',
-                    'Discount to BlackHaus Master Builder Mobile App for 12 months',
-                    'Discount to BlackHaus Material Estimator Mobile App for 12 months',
-                    'Email support from senior instructors',
-                    'Investment strategy review'
+                    'Complete Collective Integration: Includes full access to the Mastery Bundle and all community features',
+                    'Bi-Weekly Interactive Labs: High-impact live sessions focused on real-world problem solving and technical refinement',
+                    'Bi-Monthly Virtual Walkthroughs: Go "boots on the ground" via Zoom for detailed project tours and structural deep-dives',
+                    'Elite Deal Analysis: Submit your prospective deals for professional audit and feedback to mitigate risk and maximize ROI',
+                    'Senior Faculty Support: Direct email access to our Senior Instructors for time-sensitive technical queries',
+                    'Strategic Portfolio Review: Dedicated sessions to ensure your project selection aligns with long-term wealth objectives'
                   ]
                 },
                 {
                   title: 'The BlackHaus Cornerstone',
-                  subtitle: '1-on-1 Mentor Relationship',
+                  subtitle: 'Bespoke 1-on-1 Partnership Investment: $39,999.99+',
                   price: '$39,999.99+',
-                  description: 'Premium personalized guidance',
+                  description: 'Ideal For: High-stakes developers who demand a "concierge" level of mentorship, prioritizing precision, risk management, and direct access to the board.',
                   features: [
-                    'Full access to the Mastery Bundle and The BlackHaus Collective',
-                    'Assigned to a senior instructor',
-                    'Access to the mastery bundle of Bucks to Bricks',
-                    'Bi-weekly private coaching calls',
-                    'Dedicated 1-on-1 mentor relationship',
-                    'Full access to the BlackHaus Master Builder Mobile App for 12 months',
-                    'Full access to the BlackHaus Material Estimator Mobile App for 12 months',
-                    'Pre and Post inspection walkthroughs',
-                    'Project-specific guidance and support',
-                    'Weekly meeting with all senior instructors'
+                    'Total Ecosystem Mastery: Full, unrestricted access to every resource in the Collective and Studio tiers',
+                    'Dedicated Senior Mentorship: You are assigned a dedicated Senior Instructor to act as a strategic partner for your business',
+                    'Private Bi-Weekly Strategy Calls: 1-on-1 private coaching focused exclusively on your specific portfolio, bottlenecks, and scaling',
+                    'The "Bucks to Bricks" Curriculum: Full access to our most advanced specialized training series',
+                    'The Board Room Advantage: Weekly strategy meetings with the full collective of BlackHaus Senior Instructors',
+                    'Concierge Project Oversight: Expert pre- and post-inspection walkthroughs with project-specific guidance at every critical milestone',
+                    'Full Tech Suite Access: Complimentary, full-featured access to the BlackHaus Master Builder and Material Estimator mobile apps for 12 months'
                   ],
                   featured: true
                 }
