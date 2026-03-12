@@ -48,18 +48,6 @@ export default function Academy() {
                   Browse Courses
                 </Link>
               </div>
-              <div className="flex gap-6 mt-8 pt-8 border-t border-primary-foreground/20">
-                {[
-                  { stat: '5000+', label: 'Students' },
-                  { stat: '$2.5B+', label: 'Projects' },
-                  { stat: '45+', label: 'Communities' }
-                ].map((item, idx) => (
-                  <div key={idx}>
-                    <div className="font-display text-2xl md:text-3xl font-bold text-accent">{item.stat}</div>
-                    <div className="font-body text-xs md:text-sm text-primary-foreground/80">{item.label}</div>
-                  </div>
-                ))}
-              </div>
             </div>
 
             {/* Right Visual */}
