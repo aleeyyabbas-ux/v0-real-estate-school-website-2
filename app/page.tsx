@@ -197,10 +197,7 @@ export default function Home() {
       <section className="py-16 md:py-24 bg-primary text-primary-foreground">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-3">What Our Students Say</h2>
-            <p className="font-body text-base text-primary-foreground/80 max-w-2xl mx-auto">
-              Join thousands of successful investors who've transformed their financial future
-            </p>
+            <h2 className="font-display text-3xl md:text-4xl font-bold">What Our Students Say</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
