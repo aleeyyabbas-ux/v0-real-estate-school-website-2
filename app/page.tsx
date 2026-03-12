@@ -47,20 +47,6 @@ export default function Home() {
               Begin Your Journey Today!
             </a>
           </div>
-
-          {/* Stats Row */}
-          <div className="mt-16 pt-12 border-t border-white/20 grid grid-cols-3 gap-8 animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-both" style={{ animationDelay: '400ms' }}>
-            {[
-              { stat: '5000+', label: 'Students' },
-              { stat: '$2.5B+', label: 'Projects' },
-              { stat: '45+', label: 'Communities' }
-            ].map((item, idx) => (
-              <div key={idx}>
-                <div className="font-display text-3xl md:text-4xl font-bold text-accent">{item.stat}</div>
-                <div className="font-body text-xs md:text-sm text-white/70">{item.label}</div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
