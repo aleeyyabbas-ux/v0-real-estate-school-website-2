@@ -126,43 +126,48 @@ export default function Academy() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[
                 {
-                  title: 'BlackHaus Collective',
+                  title: 'The BlackHaus Collective',
                   subtitle: 'Online Community',
-                  price: '$4,999.00',
-                  salePrice: '$2,499.50',
+                  price: '$2,499.99',
                   description: 'Join our thriving investor community',
                   features: [
-                    'Get access to the mastery bundle of Bucks to Bricks',
-                    '25% discount on the 12-month access to BlackHaus Master Builder',
-                    '25% discount on the 12-month access to BlackHaus Material Estimator'
+                    'Full access to the Mastery Bundle',
+                    'Discount to BlackHaus Master Builder Mobile App for 12 months',
+                    'Discount to BlackHaus Material Estimator Mobile App for 12 months',
+                    'Monthly interactive Lives with Mentors within the community'
                   ]
                 },
                 {
                   title: 'The BlackHaus Studio',
-                  subtitle: 'Live Virtual Coaching',
-                  price: '$19,999.00',
-                  salePrice: '$14,999.25',
+                  subtitle: 'Live Interactive Sessions',
+                  price: '$14,999.99',
                   description: 'Structured guidance with group sessions',
                   features: [
-                    '50% discount on the 12-month access to BlackHaus Master Builder',
-                    '50% discount on the 12-month access to BlackHaus Material Estimator',
-                    'Bi-weekly zoom meetings',
-                    'Get access to the mastery bundle of Bucks to Bricks',
-                    'Bi-Monthly zoom project walkthrough',
-                    'Pre and Post inspection virtual walkthroughs'
+                    'Full access to the Mastery Bundle and The BlackHaus Collective',
+                    'Bi-Monthly Zoom project walkthroughs',
+                    'Bi-Weekly Live Interactive Sessions',
+                    'Deal analysis and feedback',
+                    'Discount to BlackHaus Master Builder Mobile App for 12 months',
+                    'Discount to BlackHaus Material Estimator Mobile App for 12 months',
+                    'Email support from senior instructors',
+                    'Investment strategy review'
                   ]
                 },
                 {
-                  title: 'BlackHaus Cornerstone',
-                  price: '$39,999.00+',
+                  title: 'The BlackHaus Cornerstone',
+                  subtitle: '1-on-1 Mentor Relationship',
+                  price: '$39,999.99+',
                   description: 'Premium personalized guidance',
                   features: [
-                    '1-on-1 Mentorship',
-                    'Access to all senior instructors',
+                    'Full access to the Mastery Bundle and The BlackHaus Collective',
+                    'Assigned to a senior instructor',
                     'Access to the mastery bundle of Bucks to Bricks',
-                    'Free access 12-month access to BlackHaus Master Builder',
-                    'Free access 12-month access to BlackHaus Material Estimator',
+                    'Bi-weekly private coaching calls',
+                    'Dedicated 1-on-1 mentor relationship',
+                    'Full access to the BlackHaus Master Builder Mobile App for 12 months',
+                    'Full access to the BlackHaus Material Estimator Mobile App for 12 months',
                     'Pre and Post inspection walkthroughs',
+                    'Project-specific guidance and support',
                     'Weekly meeting with all senior instructors'
                   ],
                   featured: true
@@ -183,20 +188,9 @@ export default function Academy() {
                     </p>
                   )}
                   <div className="mb-3">
-                    {program.salePrice ? (
-                      <div>
-                        <div className={`font-display text-sm mb-1 line-through ${program.featured ? 'text-accent-foreground/60' : 'text-foreground/50'}`}>
-                          {program.price}
-                        </div>
-                        <div className={`font-display text-4xl font-bold ${program.featured ? 'text-accent-foreground' : 'text-accent'}`}>
-                          {program.salePrice}
-                        </div>
-                      </div>
-                    ) : (
-                      <div className={`font-display text-4xl font-bold ${program.featured ? 'text-accent-foreground' : 'text-accent'}`}>
-                        {program.price}
-                      </div>
-                    )}
+                    <div className={`font-display text-4xl font-bold ${program.featured ? 'text-accent-foreground' : 'text-accent'}`}>
+                      {program.price}
+                    </div>
                   </div>
                   <p className={`font-body text-sm mb-8 ${program.featured ? 'text-accent-foreground/90' : 'text-foreground/70'}`}>
                     {program.description}
