@@ -46,12 +46,6 @@ export default function Home() {
             >
               Begin your journey today
             </a>
-            <Link
-              href="/academy"
-              className="border-2 border-accent/50 text-white px-8 py-4 rounded-lg font-body font-semibold hover:bg-accent/10 hover:border-accent transition-all duration-300 inline-block"
-            >
-              Explore Programs
-            </Link>
           </div>
 
           {/* Stats Row */}
