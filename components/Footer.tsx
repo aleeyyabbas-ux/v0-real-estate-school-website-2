@@ -26,7 +26,7 @@ export function Footer() {
                 Home
               </Link>
               <Link href="/about" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
-                About
+                About Us
               </Link>
               <Link href="/academy" className="block hover:text-accent transition-colors hover:translate-x-1 duration-300">
                 Academy

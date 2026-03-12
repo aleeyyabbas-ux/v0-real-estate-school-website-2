@@ -6,7 +6,7 @@
 - **Created:** `/lib/metadata.ts` - Centralized metadata utility with comprehensive SEO configuration for all 14 pages
 - **Updated:** All pages to use consistent, optimized metadata with proper titles, descriptions, and keywords
 - **Pages Updated:**
-  - Homepage, Academy, Projects, About, Blog
+  - Homepage, Academy, Projects, About Us, Blog
   - Contact, Help, Glossary, Testimonials
   - Careers, Terms, Privacy, Disclaimer, Sitemap
 

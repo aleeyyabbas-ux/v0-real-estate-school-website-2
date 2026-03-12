@@ -12,7 +12,7 @@ export default function SitemapPage() {
       title: 'Main Pages',
       links: [
         { href: '/', label: 'Home' },
-        { href: '/about', label: 'About' },
+        { href: '/about', label: 'About Us' },
         { href: '/academy', label: 'Academy' },
         { href: '/projects', label: 'Student Projects' },
         { href: '/blog', label: 'Blog' },
