@@ -109,11 +109,6 @@ export default function Home() {
                 description: "Build the right mindset, habits, and confidence needed to succeed as a real estate investor"
               },
               {
-                step: 2,
-                title: "Market Analysis",
-                description: "Learn to identify high-potential markets and neighborhoods with strong growth indicators"
-              },
-              {
                 step: 3,
                 title: "Property Evaluation",
                 description: "Master the skills to analyze properties, calculate returns, and spot investment opportunities"
