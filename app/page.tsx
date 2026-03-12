@@ -95,22 +95,22 @@ export default function Home() {
                 description: "Build the right mindset, habits, and confidence needed to succeed as a real estate investor"
               },
               {
-                step: 3,
+                step: 2,
                 title: "Property Evaluation",
                 description: "Master the skills to analyze properties, calculate returns, and spot investment opportunities"
               },
               {
-                step: 4,
+                step: 3,
                 title: "Financing Strategy",
                 description: "Understand financing options, leverage, and capital structuring for maximum ROI"
               },
               {
-                step: 5,
+                step: 4,
                 title: "Project Execution",
                 description: "Execute deals from acquisition through construction with professional management techniques"
               },
               {
-                step: 6,
+                step: 5,
                 title: "Exit Strategy",
                 description: "Maximize profits with strategic exit planning and timing your property sales perfectly"
               },
