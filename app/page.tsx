@@ -18,8 +18,8 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <Navigation />
 
-      {/* Hero Section with Gold Accent Text & Mesh Gradient */}
-      <section className="relative w-full min-h-[calc(100vh-80px)] flex items-center justify-center overflow-hidden bg-gradient-to-br from-primary via-primary to-primary/95">
+      {/* Hero Section with Gold Accent Text & Navy Background */}
+      <section className="relative w-full min-h-[calc(100vh-80px)] flex items-center justify-center overflow-hidden bg-primary">
         {/* Animated Mesh Gradient Background */}
         <div className="absolute inset-0 mesh-gradient opacity-20"></div>
         
