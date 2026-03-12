@@ -138,27 +138,32 @@ export default function Academy() {
                   ]
                 },
                 {
-                  title: 'Online Coaching',
+                  title: 'The BlackHaus Studio',
+                  subtitle: 'Live Virtual Coaching',
                   price: '$19,999.00',
+                  salePrice: '$14,999.25',
                   description: 'Structured guidance with group sessions',
                   features: [
-                    'Everything in Community',
-                    'Weekly group coaching sessions',
-                    'Email support from coaches',
-                    'Investment strategy review',
-                    'Deal analysis and feedback'
+                    '50% discount on the 12-month access to BlackHaus Master Builder',
+                    '50% discount on the 12-month access to BlackHaus Material Estimator',
+                    'Bi-weekly zoom meetings',
+                    'Get access to the mastery bundle of Bucks to Bricks',
+                    'Bi-Monthly zoom project walkthrough',
+                    'Pre and Post inspection virtual walkthroughs'
                   ]
                 },
                 {
-                  title: '1-on-1 Mentorship',
+                  title: 'BlackHaus Cornerstone',
                   price: '$39,999.00+',
                   description: 'Premium personalized guidance',
                   features: [
-                    'Everything in Online Coaching',
-                    'Dedicated 1-on-1 mentor relationship',
-                    'Bi-weekly private coaching calls',
-                    'Project-specific guidance and support',
-                    'Direct access to senior mentors'
+                    '1-on-1 Mentorship',
+                    'Access to all senior instructors',
+                    'Access to the mastery bundle of Bucks to Bricks',
+                    'Free access 12-month access to BlackHaus Master Builder',
+                    'Free access 12-month access to BlackHaus Material Estimator',
+                    'Pre and Post inspection walkthroughs',
+                    'Weekly meeting with all senior instructors'
                   ],
                   featured: true
                 }
