@@ -26,11 +26,8 @@ const TECH_COLORS: Record<string, { bg: string; text: string }> = {
 
 export function ProjectsListing() {
   const [searchTerm, setSearchTerm] = useState('')
-  const [selectedCategory, setSelectedCategory] = useState('All')
 
-  const categories = ['All', 'Web', 'Mobile', 'Design']
-
-  // Filter projects based on search and category
+  // Filter projects based on search
   const filteredProjects = useMemo(() => {
     return projectsData.filter(project => {
       const matchesSearch =
@@ -38,11 +35,9 @@ export function ProjectsListing() {
         project.street.toLowerCase().includes(searchTerm.toLowerCase()) ||
         project.cityState.toLowerCase().includes(searchTerm.toLowerCase())
 
-      const matchesCategory = selectedCategory === 'All' || project.category === selectedCategory
-
-      return matchesSearch && matchesCategory
+      return matchesSearch
     })
-  }, [searchTerm, selectedCategory])
+  }, [searchTerm])
 
   // Separate featured and regular projects
   const featuredProjects = filteredProjects.filter(p => p.featured)
@@ -83,23 +78,6 @@ export function ProjectsListing() {
               className="w-full pl-12 pr-4 py-3 bg-card border border-border/50 rounded-lg font-body text-foreground placeholder:text-foreground/50 focus:outline-none focus:ring-2 focus:ring-accent transition-all"
             />
           </div>
-        </div>
-
-        {/* Category Filter */}
-        <div className="mb-8 flex gap-3 overflow-x-auto pb-2">
-          {categories.map(category => (
-            <button
-              key={category}
-              onClick={() => setSelectedCategory(category)}
-              className={`px-4 py-2 rounded-full font-body font-semibold text-sm whitespace-nowrap transition-all ${
-                selectedCategory === category
-                  ? 'bg-accent text-accent-foreground shadow-md'
-                  : 'bg-card border border-border/50 text-foreground hover:border-accent/50 hover:bg-card/80'
-              }`}
-            >
-              {category}
-            </button>
-          ))}
         </div>
 
         {/* Featured Projects Grid */}
