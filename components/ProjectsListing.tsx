@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { ArrowRight, Search } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { projectsData } from '@/lib/projectsData'
@@ -64,12 +65,13 @@ export function ProjectsListing() {
             >
               {featuredProjects.map(project => (
                 <motion.div key={project.id} variants={itemVariants}>
-                  <motion.div
-                    whileHover={{ scale: 1.05 }}
-                    transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                    className="h-full"
-                  >
-                    <div className="group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-2xl transition-shadow border border-accent/40 bg-gradient-to-br from-accent/10 to-transparent h-full flex flex-col">
+                  <Link href={`/projects/${project.id}`}>
+                    <motion.div
+                      whileHover={{ scale: 1.05 }}
+                      transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                      className="h-full"
+                    >
+                      <div className="group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-2xl transition-shadow border border-accent/40 bg-gradient-to-br from-accent/10 to-transparent h-full flex flex-col">
                       <div className="relative h-64 w-full overflow-hidden bg-gradient-to-br from-primary/10 to-accent/10">
                         <Image
                           src={project.image}
@@ -123,16 +125,15 @@ export function ProjectsListing() {
                           </div>
                         </div>
 
-                        <a
-                          href="#"
-                          className="inline-flex items-center gap-2 text-accent font-body font-semibold hover:gap-3 transition-all group/btn"
-                        >
+                        <span className="inline-flex items-center gap-2 text-accent font-body font-semibold group-hover:gap-3 transition-all group/btn cursor-pointer">
                           View Details{' '}
                           <ArrowRight size={16} className="group-hover/btn:translate-x-1 transition-transform" />
-                        </a>
+                        </span>
                       </div>
                     </div>
+                    </motion.div>
                   </motion.div>
+                  </Link>
                 </motion.div>
               ))}
             </motion.div>
@@ -153,12 +154,13 @@ export function ProjectsListing() {
             >
               {regularProjects.map(project => (
                 <motion.div key={project.id} variants={itemVariants}>
-                  <motion.div
-                    whileHover={{ scale: 1.05 }}
-                    transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                    className="h-full"
-                  >
-                    <div className="group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-2xl transition-shadow border border-border/50 hover:border-accent/30 h-full flex flex-col">
+                  <Link href={`/projects/${project.id}`}>
+                    <motion.div
+                      whileHover={{ scale: 1.05 }}
+                      transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                      className="h-full"
+                    >
+                      <div className="group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-2xl transition-shadow border border-border/50 hover:border-accent/30 h-full flex flex-col">
                       <div className="relative h-48 w-full overflow-hidden bg-gradient-to-br from-primary/10 to-accent/10">
                         <Image
                           src={project.image}
@@ -209,16 +211,15 @@ export function ProjectsListing() {
                           </div>
                         </div>
 
-                        <a
-                          href="#"
-                          className="inline-flex items-center gap-2 text-accent font-body font-semibold text-sm hover:gap-3 transition-all group/btn"
-                        >
+                        <span className="inline-flex items-center gap-2 text-accent font-body font-semibold text-sm group-hover:gap-3 transition-all group/btn cursor-pointer">
                           View Details{' '}
                           <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
-                        </a>
+                        </span>
                       </div>
                     </div>
+                    </motion.div>
                   </motion.div>
+                  </Link>
                 </motion.div>
               ))}
             </motion.div>
@@ -226,10 +227,10 @@ export function ProjectsListing() {
         )}
 
         {/* No Results */}
-        {filteredProjects.length === 0 && (
+        {projectsData.length === 0 && (
           <div className="text-center py-12">
             <p className="font-body text-foreground/70 text-lg">
-              No projects found matching your search. Try adjusting your filters.
+              No projects found. Check back soon!
             </p>
           </div>
         )}
