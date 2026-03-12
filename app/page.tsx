@@ -28,12 +28,6 @@ export default function Home() {
         <div className="absolute bottom-20 right-10 w-72 h-72 bg-primary/50 rounded-full blur-3xl animate-pulse delay-700"></div>
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-12">
-          <div className="inline-block mb-6 animate-in fade-in slide-in-from-top-4 duration-700">
-            <span className="bg-accent/20 text-accent px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider">
-              Trusted by 5000+ Investors
-            </span>
-          </div>
-          
           <h1 className="font-display text-6xl md:text-7xl lg:text-8xl font-bold text-white mb-6 text-balance leading-tight animate-in fade-in slide-in-from-top-8 duration-700 fill-mode-both" style={{ animationDelay: '100ms' }}>
             <span className="text-accent">Invest</span> in your future,<br/>
             <span className="text-accent">Starting building</span> today.
