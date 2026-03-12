@@ -89,18 +89,6 @@ export default function Blog() {
             </div>
           </div>
         </section>
-
-        {/* Advertisement Space 2 - Between Featured & Grid */}
-        <section className="py-6 bg-background border-b border-border/50">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-gradient-to-r from-primary/5 to-accent/5 rounded-lg border border-primary/20 p-8 text-center">
-              <p className="font-body text-xs text-foreground/60 mb-2 uppercase tracking-wide">Advertisement</p>
-              <div className="bg-card rounded-lg h-28 md:h-20 flex items-center justify-center border border-border/50">
-                <p className="font-body text-sm text-foreground/40">Ad Space 2 - Horizontal Banner</p>
-              </div>
-            </div>
-          </div>
-        </section>
         <section className="py-4 bg-card border-b border-border sticky top-16 z-40">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center gap-3 overflow-x-auto pb-1">
