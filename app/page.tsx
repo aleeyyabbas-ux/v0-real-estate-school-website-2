@@ -258,35 +258,40 @@ export default function Home() {
                 title: "Market Trends 2025: What Real Estate Investors Need to Know",
                 category: "Market Analysis",
                 excerpt: "Discover the top market trends and opportunities for real estate investors in 2025. Learn how to position your portfolio for success.",
-                date: "Mar 5, 2025"
+                date: "Mar 5, 2025",
+                slug: "real-estate-market-trends-2024"
               },
               {
                 title: "5 Essential Steps to Your First Investment Property",
                 category: "Getting Started",
                 excerpt: "New to real estate investing? Follow these five essential steps to secure your first investment property and build long-term wealth.",
-                date: "Feb 28, 2025"
+                date: "Feb 28, 2025",
+                slug: "new-construction-development-guide"
               },
               {
                 title: "The Art of Negotiation in Real Estate Deals",
                 category: "Strategy",
                 excerpt: "Master negotiation techniques that professional investors use to close deals at better prices and maximize returns on their investments.",
-                date: "Feb 21, 2025"
+                date: "Feb 21, 2025",
+                slug: "financing-strategies-real-estate"
               }
             ].map((post, idx) => (
-              <div key={idx} className="bg-card rounded-lg overflow-hidden border border-border/50 hover:border-accent/30 transition-all group cursor-pointer">
-                <div className="p-6">
-                  <span className="text-xs font-body font-semibold text-accent bg-accent/15 px-2 py-1 rounded-full inline-block mb-3">
-                    {post.category}
-                  </span>
-                  <h3 className="font-display font-bold text-lg mb-2 group-hover:text-accent transition-colors line-clamp-2">
-                    {post.title}
-                  </h3>
-                  <p className="font-body text-sm text-foreground/70 mb-4 line-clamp-2">
-                    {post.excerpt}
-                  </p>
-                  <p className="font-body text-xs text-foreground/50">{post.date}</p>
+              <Link key={idx} href={`/blog#${post.slug}`} className="block">
+                <div className="bg-card rounded-lg overflow-hidden border border-border/50 hover:border-accent/30 transition-all group cursor-pointer h-full">
+                  <div className="p-6">
+                    <span className="text-xs font-body font-semibold text-accent bg-accent/15 px-2 py-1 rounded-full inline-block mb-3">
+                      {post.category}
+                    </span>
+                    <h3 className="font-display font-bold text-lg mb-2 group-hover:text-accent transition-colors line-clamp-2">
+                      {post.title}
+                    </h3>
+                    <p className="font-body text-sm text-foreground/70 mb-4 line-clamp-2">
+                      {post.excerpt}
+                    </p>
+                    <p className="font-body text-xs text-foreground/50">{post.date}</p>
+                  </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
 
