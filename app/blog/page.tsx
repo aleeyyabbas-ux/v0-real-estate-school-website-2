@@ -53,17 +53,6 @@ export default function Blog() {
           </div>
         </section>
 
-        {/* Advertisement Space 1 - Top Banner */}
-        <section className="py-6 bg-gradient-to-r from-accent/10 to-accent/5 border-b border-accent/20">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-card rounded-lg border border-accent/30 p-8 text-center">
-              <p className="font-body text-xs text-foreground/60 mb-2 uppercase tracking-wide">Advertisement</p>
-              <div className="bg-background rounded-lg h-32 md:h-24 flex items-center justify-center border border-border/50">
-                <p className="font-body text-sm text-foreground/40">Ad Space 1 - Horizontal Banner</p>
-              </div>
-            </div>
-          </div>
-        </section>
         {/* Featured Post */}
         <section className="py-12 md:py-16 bg-background">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -154,13 +143,22 @@ export default function Blog() {
                 )}
               </div>
 
-              {/* Sidebar - Advertisement Space 3 */}
+              {/* Sidebar - Advertisement Spaces */}
               <div className="lg:col-span-1">
-                <div className="sticky top-32 bg-gradient-to-b from-accent/10 to-accent/5 rounded-lg border border-accent/30 p-6 text-center space-y-6">
-                  <div>
+                <div className="sticky top-32 space-y-6">
+                  {/* Advertisement Space 1 - Top Sidebar Ad */}
+                  <div className="bg-gradient-to-b from-accent/10 to-accent/5 rounded-lg border border-accent/30 p-4 text-center">
                     <p className="font-body text-xs text-foreground/60 mb-3 uppercase tracking-wide">Advertisement</p>
-                    <div className="bg-card rounded-lg h-80 flex items-center justify-center border border-border/50">
-                      <p className="font-body text-sm text-foreground/40 px-2">Ad Space 3<br/>Sidebar</p>
+                    <div className="bg-card rounded-lg h-64 flex items-center justify-center border border-border/50">
+                      <p className="font-body text-sm text-foreground/40">Ad Space 1<br/>Sidebar</p>
+                    </div>
+                  </div>
+
+                  {/* Advertisement Space 2 - Middle Sidebar Ad */}
+                  <div className="bg-gradient-to-b from-primary/5 to-accent/5 rounded-lg border border-primary/20 p-4 text-center">
+                    <p className="font-body text-xs text-foreground/60 mb-3 uppercase tracking-wide">Advertisement</p>
+                    <div className="bg-card rounded-lg h-64 flex items-center justify-center border border-border/50">
+                      <p className="font-body text-sm text-foreground/40">Ad Space 2<br/>Sidebar</p>
                     </div>
                   </div>
                 </div>
