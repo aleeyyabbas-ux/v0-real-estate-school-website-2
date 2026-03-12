@@ -126,15 +126,15 @@ export default function Academy() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[
                 {
-                  title: 'Community',
+                  title: 'BlackHaus Collective',
+                  subtitle: 'Online Community',
                   price: '$4,999.00',
+                  salePrice: '$2,499.50',
                   description: 'Join our thriving investor community',
                   features: [
-                    'Access to private community forum',
-                    'Monthly group coaching calls',
-                    'Exclusive networking events',
-                    'Resource library and templates',
-                    'Peer mentorship opportunities'
+                    'Get access to the mastery bundle of Bucks to Bricks',
+                    '25% discount on the 12-month access to BlackHaus Master Builder',
+                    '25% discount on the 12-month access to BlackHaus Material Estimator'
                   ]
                 },
                 {
@@ -171,9 +171,27 @@ export default function Academy() {
                       : 'bg-background border-border/50 hover:border-accent/30'
                   }`}
                 >
-                  <h3 className="font-display text-2xl font-bold mb-2">{program.title}</h3>
-                  <div className={`font-display text-4xl font-bold mb-3 ${program.featured ? 'text-accent-foreground' : 'text-accent'}`}>
-                    {program.price}
+                  <h3 className="font-display text-2xl font-bold mb-1">{program.title}</h3>
+                  {program.subtitle && (
+                    <p className={`font-body text-sm mb-3 ${program.featured ? 'text-accent-foreground/80' : 'text-foreground/60'}`}>
+                      {program.subtitle}
+                    </p>
+                  )}
+                  <div className="mb-3">
+                    {program.salePrice ? (
+                      <div>
+                        <div className={`font-display text-sm mb-1 line-through ${program.featured ? 'text-accent-foreground/60' : 'text-foreground/50'}`}>
+                          {program.price}
+                        </div>
+                        <div className={`font-display text-4xl font-bold ${program.featured ? 'text-accent-foreground' : 'text-accent'}`}>
+                          {program.salePrice}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className={`font-display text-4xl font-bold ${program.featured ? 'text-accent-foreground' : 'text-accent'}`}>
+                        {program.price}
+                      </div>
+                    )}
                   </div>
                   <p className={`font-body text-sm mb-8 ${program.featured ? 'text-accent-foreground/90' : 'text-foreground/70'}`}>
                     {program.description}
