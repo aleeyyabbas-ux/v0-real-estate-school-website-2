@@ -163,28 +163,6 @@ export default function Blog() {
                       <p className="font-body text-sm text-foreground/40 px-2">Ad Space 3<br/>Sidebar</p>
                     </div>
                   </div>
-
-                  {/* Featured Resources Box */}
-                  <div className="bg-card rounded-lg p-4 border border-border/50">
-                    <h4 className="font-display font-bold text-sm mb-3">Featured Resources</h4>
-                    <ul className="space-y-2">
-                      <li>
-                        <a href="/academy" className="text-accent hover:text-accent/80 font-body text-xs transition-colors">
-                          → Explore Academy
-                        </a>
-                      </li>
-                      <li>
-                        <a href="/projects" className="text-accent hover:text-accent/80 font-body text-xs transition-colors">
-                          → Student Projects
-                        </a>
-                      </li>
-                      <li>
-                        <a href="/contact" className="text-accent hover:text-accent/80 font-body text-xs transition-colors">
-                          → Get in Touch
-                        </a>
-                      </li>
-                    </ul>
-                  </div>
                 </div>
               </div>
             </div>
