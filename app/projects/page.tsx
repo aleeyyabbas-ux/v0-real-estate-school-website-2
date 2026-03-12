@@ -5,7 +5,9 @@ import { Breadcrumb } from '@/components/Breadcrumb'
 import { ProjectsListing } from '@/components/ProjectsListing'
 import { generateMetadata as generatePageMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = generatePageMetadata('projects')
+export async function generateMetadata(): Promise<Metadata> {
+  return generatePageMetadata('projects')
+}
 
 export default function Projects() {
   return (
