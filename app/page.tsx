@@ -44,7 +44,7 @@ export default function Home() {
               rel="noopener noreferrer"
               className="bg-accent text-accent-foreground px-8 py-4 rounded-lg font-body font-semibold hover:bg-secondary hover:shadow-xl hover:scale-105 transition-all duration-300 inline-block shadow-lg"
             >
-              Begin your journey today
+              Begin Your Journey Today!
             </a>
           </div>
 
