@@ -1,52 +1,26 @@
-import type { Metadata } from 'next'
+'use client'
+
+import { useState, useMemo } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
-import { Breadcrumb } from '@/components/Breadcrumb'
+import { ArrowLeft, ArrowRight, MapPin, Calendar, TrendingUp } from 'lucide-react'
 import { projectsData } from '@/lib/projectsData'
-import { ArrowLeft, MapPin, DollarSign, Calendar, TrendingUp, ChevronLeft, ChevronRight } from 'lucide-react'
 
-type Props = {
-  params: Promise<{ id: string }>
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id } = await params
-  const project = projectsData.find(p => p.id === parseInt(id))
-  
-  if (!project) {
-    return {
-      title: 'Project Not Found | Blackhaus University',
-      description: 'The project you are looking for does not exist.',
-    }
-  }
-
-  return {
-    title: `${project.studentName}'s Real Estate Project | Blackhaus University`,
-    description: `View ${project.studentName}'s successful real estate investment project in ${project.cityState}. $${project.investmentReturn} ROI.`,
-    openGraph: {
-      title: `${project.studentName}'s Real Estate Project`,
-      description: `Successful investment in ${project.cityState} with ${project.investmentReturn} return`,
-      images: [project.image],
-    },
-  }
-}
-
-export default async function ProjectDetail({ params }: Props) {
-  const { id } = await params
-  const currentIndex = projectsData.findIndex(p => p.id === parseInt(id))
-  const project = projectsData[currentIndex]
+export default function ProjectDetail({ params }: { params: { id: string } }) {
+  const project = useMemo(() => projectsData.find(p => p.id === params.id), [params.id])
+  const [activeImageIndex, setActiveImageIndex] = useState(0)
 
   if (!project) {
     return (
       <div className="flex flex-col min-h-screen">
         <Navigation />
-        <main className="flex-1 flex items-center justify-center">
+        <main className="flex-1 flex items-center justify-center py-20">
           <div className="text-center">
-            <h1 className="font-display text-3xl font-bold mb-4">Project Not Found</h1>
-            <p className="text-foreground/70 mb-6">The project you are looking for does not exist.</p>
-            <Link href="/projects" className="text-accent hover:underline font-semibold">
+            <h1 className="font-display text-3xl font-bold mb-2">Project Not Found</h1>
+            <p className="font-body text-foreground/70 mb-6">This project could not be found.</p>
+            <Link href="/projects" className="text-accent font-semibold hover:underline">
               Back to Projects
             </Link>
           </div>
@@ -56,252 +30,253 @@ export default async function ProjectDetail({ params }: Props) {
     )
   }
 
-  const prevProject = currentIndex > 0 ? projectsData[currentIndex - 1] : projectsData[projectsData.length - 1]
-  const nextProject = currentIndex < projectsData.length - 1 ? projectsData[currentIndex + 1] : projectsData[0]
-
-  const projectImages = [project.image, ...Array(3).fill(null).map((_, i) => 
-    `https://images.unsplash.com/photo-${1564013799919 + i}?w=500&h=400&fit=crop`
-  )]
+  const currentImage = project.image
+  const projectIndex = projectsData.findIndex(p => p.id === project.id)
+  const nextProject = projectIndex < projectsData.length - 1 ? projectsData[projectIndex + 1] : null
+  const prevProject = projectIndex > 0 ? projectsData[projectIndex - 1] : null
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-background">
       <Navigation />
-      <Breadcrumb 
-        items={[
-          { label: 'Home', href: '/' },
-          { label: 'Student Projects', href: '/projects' },
-          { label: project.studentName }
-        ]} 
-      />
+
+      {/* Hero Image Section */}
+      <section className="relative w-full h-96 md:h-[600px] bg-black overflow-hidden">
+        <Image
+          src={currentImage}
+          alt={project.propertyName}
+          fill
+          className="object-cover"
+          priority
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+        
+        {/* Featured Badge */}
+        {project.featured && (
+          <div className="absolute top-6 right-6 bg-accent text-accent-foreground px-4 py-2 rounded-lg font-display font-bold text-sm z-10">
+            Featured Project
+          </div>
+        )}
+      </section>
 
       <main className="flex-1">
-        {/* Hero Section */}
-        <section className="relative w-full h-96 md:h-[500px] overflow-hidden bg-gradient-to-br from-primary/20 to-accent/20">
-          <Image
-            src={project.image}
-            alt={`${project.studentName}'s project at ${project.street}`}
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-          
-          {/* Featured Badge */}
-          {project.featured && (
-            <div className="absolute top-6 right-6 bg-accent text-accent-foreground px-4 py-2 rounded-full font-semibold text-sm">
-              Featured Project
-            </div>
-          )}
-        </section>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+          <Link href="/projects" className="inline-flex items-center gap-2 text-accent hover:underline font-body font-semibold mb-12">
+            <ArrowLeft size={16} />
+            Back to Projects
+          </Link>
 
-        {/* Main Content Grid - 70/30 Layout */}
-        <section className="py-16 md:py-24 bg-background">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-              {/* Left Column - 70% */}
-              <div className="lg:col-span-2 space-y-8">
-                {/* Project Header */}
-                <div>
-                  <h1 className="font-display text-4xl md:text-5xl font-bold mb-4">{project.street}</h1>
-                  <p className="font-body text-lg text-foreground/70 flex items-center gap-2">
-                    <MapPin className="text-accent" size={20} />
-                    {project.cityState}
-                  </p>
-                </div>
-
-                {/* Key Metrics */}
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                  {[
-                    { label: 'Acquisition', value: project.acquisitionCost },
-                    { label: 'Construction', value: project.constructionCost },
-                    { label: 'Sale Price', value: project.soldPrice },
-                    { label: 'Acquisition Date', value: project.acquisitionDate },
-                    { label: 'Construction', value: project.constructionDate },
-                    { label: 'ROI', value: project.investmentReturn }
-                  ].map((metric, idx) => (
-                    <div key={idx} className="bg-card rounded-lg p-4 border border-border/50">
-                      <p className="font-body text-xs text-foreground/60 mb-1">{metric.label}</p>
-                      <p className="font-display font-bold text-lg text-accent">{metric.value}</p>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Problem vs Solution Section */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="bg-gradient-to-br from-red-50 to-red-50/50 dark:from-red-950/30 dark:to-red-950/10 rounded-lg p-6 border border-red-200/50 dark:border-red-900/30">
-                    <h3 className="font-display text-xl font-bold mb-3 flex items-center gap-2">
-                      <span className="text-red-600">⚠</span> The Challenge
-                    </h3>
-                    <p className="font-body text-sm text-foreground/80 leading-relaxed">
-                      The property was in a transitional neighborhood with outdated systems and cosmetic issues that deterred standard buyers. Market conditions required a value-add strategy to maximize returns.
-                    </p>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
+            {/* Main Content */}
+            <div className="lg:col-span-2 space-y-16">
+              {/* Header */}
+              <div>
+                <h1 className="font-display text-5xl md:text-6xl font-bold mb-6 leading-tight">{project.propertyName}</h1>
+                <div className="flex flex-wrap gap-6 text-foreground/70 font-body text-lg">
+                  <div className="flex items-center gap-2">
+                    <MapPin size={20} className="text-accent flex-shrink-0" />
+                    <span>{project.street}<br/>{project.cityState}</span>
                   </div>
+                  <div className="flex items-center gap-2">
+                    <Calendar size={20} className="text-accent flex-shrink-0" />
+                    <span>{project.acquisitionDate}</span>
+                  </div>
+                </div>
+              </div>
 
-                  <div className="bg-gradient-to-br from-green-50 to-green-50/50 dark:from-green-950/30 dark:to-green-950/10 rounded-lg p-6 border border-green-200/50 dark:border-green-900/30">
-                    <h3 className="font-display text-xl font-bold mb-3 flex items-center gap-2">
-                      <span className="text-green-600">✓</span> Our Solution
-                    </h3>
-                    <p className="font-body text-sm text-foreground/80 leading-relaxed">
-                      Strategic renovations focused on modernization, energy efficiency upgrades, and kitchen/bathroom improvements. Positioned property for premium market segment and successful rapid exit.
+              {/* Key Metrics Grid */}
+              <section>
+                <h2 className="font-display text-2xl md:text-3xl font-bold mb-8">Investment Metrics</h2>
+                <div className="grid grid-cols-2 md:grid-cols-2 gap-6">
+                  <div className="bg-card rounded-xl p-8 border border-border/50 hover:border-accent/50 transition-colors">
+                    <p className="font-body text-sm text-foreground/60 uppercase tracking-wider mb-3">Acquisition Price</p>
+                    <p className="font-display text-3xl font-bold text-accent">${project.acquisitionPrice.toLocaleString()}</p>
+                  </div>
+                  <div className="bg-card rounded-xl p-8 border border-border/50 hover:border-accent/50 transition-colors">
+                    <p className="font-body text-sm text-foreground/60 uppercase tracking-wider mb-3">Construction Cost</p>
+                    <p className="font-display text-3xl font-bold text-accent">${project.constructionCost.toLocaleString()}</p>
+                  </div>
+                  <div className="bg-card rounded-xl p-8 border border-border/50 hover:border-accent/50 transition-colors">
+                    <p className="font-body text-sm text-foreground/60 uppercase tracking-wider mb-3">Sale Price</p>
+                    <p className="font-display text-3xl font-bold text-accent">${project.salePrice.toLocaleString()}</p>
+                  </div>
+                  <div className="bg-card rounded-xl p-8 border border-border/50 hover:border-accent/50 transition-colors">
+                    <p className="font-body text-sm text-foreground/60 uppercase tracking-wider mb-3">Return on Investment</p>
+                    <p className="font-display text-3xl font-bold text-accent flex items-center gap-2">
+                      <TrendingUp size={24} />
+                      {project.roi}%
                     </p>
                   </div>
                 </div>
+              </section>
 
-                {/* Image Gallery */}
-                <div>
-                  <h3 className="font-display text-2xl font-bold mb-6">Project Gallery</h3>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    {projectImages.map((img, idx) => (
-                      <div key={idx} className="relative aspect-square rounded-lg overflow-hidden group cursor-pointer hover:shadow-lg transition-shadow">
-                        <Image
-                          src={img}
-                          alt={`Project image ${idx + 1}`}
-                          fill
-                          className="object-cover group-hover:scale-110 transition-transform duration-300"
-                        />
+              {/* The Strategy Section */}
+              <section className="py-12 border-t border-border/50">
+                <h2 className="font-display text-2xl md:text-3xl font-bold mb-12">The Strategy</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+                  <div className="space-y-4">
+                    <div className="w-12 h-1 bg-red-500/60 rounded-full"></div>
+                    <h3 className="font-display text-xl font-bold">The Challenge</h3>
+                    <p className="font-body text-lg text-foreground/80 leading-relaxed">{project.problem}</p>
+                  </div>
+                  <div className="space-y-4">
+                    <div className="w-12 h-1 bg-accent rounded-full"></div>
+                    <h3 className="font-display text-xl font-bold">The Solution</h3>
+                    <p className="font-body text-lg text-foreground/80 leading-relaxed">{project.solution}</p>
+                  </div>
+                </div>
+              </section>
+
+              {/* About the Investor */}
+              <section className="py-12 border-t border-border/50">
+                <h2 className="font-display text-2xl md:text-3xl font-bold mb-6">About the Investor</h2>
+                <div className="bg-card rounded-xl p-8 md:p-12 border border-border/50">
+                  <p className="font-body text-xl text-foreground/80 leading-relaxed">{project.studentBio}</p>
+                </div>
+              </section>
+
+              {/* Project Timeline */}
+              {project.timeline && (
+                <section className="py-12 border-t border-border/50">
+                  <h2 className="font-display text-2xl md:text-3xl font-bold mb-12">Project Timeline</h2>
+                  <div className="space-y-8">
+                    {project.timeline.map((event, idx) => (
+                      <div key={idx} className="flex gap-8">
+                        <div className="flex flex-col items-center">
+                          <div className="w-4 h-4 rounded-full bg-accent"></div>
+                          {idx !== project.timeline!.length - 1 && (
+                            <div className="w-0.5 h-20 bg-border/50 my-4"></div>
+                          )}
+                        </div>
+                        <div>
+                          <p className="font-display font-bold text-lg text-accent mb-2">{event.date}</p>
+                          <p className="font-body text-foreground/70 text-lg">{event.event}</p>
+                        </div>
                       </div>
                     ))}
                   </div>
-                </div>
+                </section>
+              )}
+            </div>
 
-                {/* Project Details */}
-                <div className="bg-card rounded-lg p-8 border border-border/50">
-                  <h3 className="font-display text-2xl font-bold mb-6">Project Timeline</h3>
-                  <div className="space-y-4">
-                    <div className="flex gap-4">
-                      <div className="w-1 bg-accent rounded-full"></div>
-                      <div>
-                        <p className="font-display font-semibold text-sm text-accent">Acquisition</p>
-                        <p className="font-body text-sm text-foreground/70">{project.acquisitionDate} - Purchased for {project.acquisitionCost}</p>
-                      </div>
+            {/* Sidebar */}
+            <div className="lg:col-span-1">
+              <div className="sticky top-24 space-y-8">
+                {/* Summary Card */}
+                <div className="bg-gradient-to-br from-primary to-primary/80 text-primary-foreground rounded-xl p-8">
+                  <h3 className="font-display text-2xl font-bold mb-8">Investment Summary</h3>
+                  <div className="space-y-6">
+                    <div>
+                      <p className="font-body text-xs uppercase tracking-wider text-primary-foreground/70 mb-2">Total Invested</p>
+                      <p className="font-display text-3xl font-bold">
+                        ${(project.acquisitionPrice + project.constructionCost).toLocaleString()}
+                      </p>
                     </div>
-                    <div className="flex gap-4">
-                      <div className="w-1 bg-accent rounded-full"></div>
-                      <div>
-                        <p className="font-display font-semibold text-sm text-accent">Construction</p>
-                        <p className="font-body text-sm text-foreground/70">{project.constructionDate} - Invested {project.constructionCost}</p>
-                      </div>
+                    <div className="pt-6 border-t border-primary-foreground/20">
+                      <p className="font-body text-xs uppercase tracking-wider text-primary-foreground/70 mb-2">Profit Generated</p>
+                      <p className="font-display text-3xl font-bold">
+                        ${(project.salePrice - project.acquisitionPrice - project.constructionCost).toLocaleString()}
+                      </p>
                     </div>
-                    <div className="flex gap-4">
-                      <div className="w-1 bg-accent rounded-full"></div>
-                      <div>
-                        <p className="font-display font-semibold text-sm text-accent">Sale</p>
-                        <p className="font-body text-sm text-foreground/70">{project.soldDate} - Sold for {project.soldPrice}</p>
-                      </div>
+                    <div className="pt-6 border-t border-primary-foreground/20">
+                      <p className="font-body text-xs uppercase tracking-wider text-primary-foreground/70 mb-2">ROI Achieved</p>
+                      <p className="font-display text-3xl font-bold flex items-center gap-2">
+                        <TrendingUp />
+                        {project.roi}%
+                      </p>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Right Column - 30% Sticky Sidebar */}
-              <div className="lg:col-span-1">
-                <div className="sticky top-24 space-y-6">
-                  {/* Student Info Card */}
-                  <div className="bg-primary text-primary-foreground rounded-lg p-6">
-                    <h3 className="font-display text-xl font-bold mb-4">About the Investor</h3>
-                    <p className="font-body mb-4">{project.studentName}</p>
-                    <p className="font-body text-sm text-primary-foreground/80 mb-6">
-                      Successful real estate investor and Blackhaus Academy alumni, demonstrating the practical application of our methodology.
-                    </p>
-                    <a
-                      href="/academy"
-                      className="block w-full text-center bg-accent text-accent-foreground py-2 rounded-lg font-semibold hover:bg-secondary transition-colors"
-                    >
-                      Learn This Strategy
-                    </a>
-                  </div>
+                {/* CTA Card */}
+                <a
+                  href="/academy"
+                  className="block bg-accent text-accent-foreground rounded-xl p-8 hover:shadow-lg transition-shadow"
+                >
+                  <p className="font-display text-xl font-bold mb-3">Ready to Build Wealth?</p>
+                  <p className="font-body mb-6 text-sm">Learn the investment strategies behind this success</p>
+                  <span className="inline-flex items-center gap-2 font-semibold">
+                    Explore Academy
+                    <ArrowRight size={16} />
+                  </span>
+                </a>
 
-                  {/* Results Summary */}
-                  <div className="bg-card rounded-lg p-6 border border-accent/30 space-y-3">
-                    <div className="flex items-start justify-between">
-                      <span className="font-body text-sm text-foreground/70">Total Investment</span>
-                      <span className="font-display font-bold text-accent">
-                        ${parseInt(project.acquisitionCost.replace(/\D/g, '')) + parseInt(project.constructionCost.replace(/\D/g, ''))}
-                      </span>
-                    </div>
-                    <div className="h-px bg-border/50"></div>
-                    <div className="flex items-start justify-between">
-                      <span className="font-body text-sm text-foreground/70">Sale Price</span>
-                      <span className="font-display font-bold text-green-600">{project.soldPrice}</span>
-                    </div>
-                    <div className="h-px bg-border/50"></div>
-                    <div className="flex items-start justify-between">
-                      <span className="font-body text-sm text-foreground/70">Return on Investment</span>
-                      <span className="font-display font-bold text-lg text-accent flex items-center gap-1">
-                        <TrendingUp size={18} /> {project.investmentReturn}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Tech Stack */}
-                  {project.techStack && (
-                    <div className="bg-card rounded-lg p-6 border border-border/50">
-                      <h4 className="font-display font-bold mb-3">Investment Strategy</h4>
-                      <div className="flex flex-wrap gap-2">
-                        {project.techStack.map((tech, idx) => (
-                          <span key={idx} className="text-xs bg-accent/20 text-accent px-2.5 py-1 rounded-full font-semibold">
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                {/* Student Card */}
+                <div className="bg-card rounded-xl p-6 border border-border/50">
+                  <h4 className="font-display font-bold mb-2">{project.studentName}</h4>
+                  <p className="font-body text-sm text-foreground/70">BlackHaus Academy Student</p>
                 </div>
               </div>
             </div>
           </div>
-        </section>
+        </div>
 
-        {/* Navigation Between Projects */}
-        <section className="py-12 md:py-16 bg-card border-y border-border/50">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <Link href={`/projects/${prevProject.id}`} className="group">
-                <div className="flex items-center gap-4 p-4 rounded-lg border border-border/50 hover:border-accent/50 hover:bg-accent/10 transition-all">
-                  <ChevronLeft size={24} className="text-accent flex-shrink-0" />
-                  <div>
-                    <p className="font-body text-xs text-foreground/60 uppercase">Previous Project</p>
-                    <p className="font-display font-bold group-hover:text-accent transition-colors">{prevProject.studentName}</p>
-                  </div>
-                </div>
-              </Link>
-
-              <Link href={`/projects/${nextProject.id}`} className="group">
-                <div className="flex items-center justify-between gap-4 p-4 rounded-lg border border-border/50 hover:border-accent/50 hover:bg-accent/10 transition-all">
-                  <div className="text-right">
-                    <p className="font-body text-xs text-foreground/60 uppercase">Next Project</p>
-                    <p className="font-display font-bold group-hover:text-accent transition-colors">{nextProject.studentName}</p>
-                  </div>
-                  <ChevronRight size={24} className="text-accent flex-shrink-0" />
-                </div>
-              </Link>
+        {/* Related Projects */}
+        {(prevProject || nextProject) && (
+          <section className="py-20 md:py-24 bg-card border-t border-border/50">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <h2 className="font-display text-3xl md:text-4xl font-bold mb-12">Explore More Projects</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {prevProject && (
+                  <Link href={`/projects/${prevProject.id}`} className="group">
+                    <div className="relative h-72 rounded-xl overflow-hidden mb-6">
+                      <Image
+                        src={prevProject.image}
+                        alt={prevProject.propertyName}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                    </div>
+                    <div className="space-y-2">
+                      <p className="font-body text-sm text-foreground/60 flex items-center gap-2">
+                        <ArrowLeft size={14} />
+                        Previous Project
+                      </p>
+                      <p className="font-display text-xl font-bold group-hover:text-accent transition-colors">{prevProject.propertyName}</p>
+                      <p className="font-body text-sm text-foreground/70">{prevProject.cityState}</p>
+                    </div>
+                  </Link>
+                )}
+                {nextProject && (
+                  <Link href={`/projects/${nextProject.id}`} className="group">
+                    <div className="relative h-72 rounded-xl overflow-hidden mb-6">
+                      <Image
+                        src={nextProject.image}
+                        alt={nextProject.propertyName}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                    </div>
+                    <div className="space-y-2">
+                      <p className="font-body text-sm text-foreground/60 flex items-center gap-2 justify-end">
+                        Next Project
+                        <ArrowRight size={14} />
+                      </p>
+                      <p className="font-display text-xl font-bold group-hover:text-accent transition-colors text-right">{nextProject.propertyName}</p>
+                      <p className="font-body text-sm text-foreground/70 text-right">{nextProject.cityState}</p>
+                    </div>
+                  </Link>
+                )}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
-        {/* CTA Section */}
-        <section className="py-16 md:py-24 bg-primary text-primary-foreground">
+        {/* Final CTA */}
+        <section className="py-20 md:py-24 bg-primary text-primary-foreground">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">Inspired by This Project?</h2>
-            <p className="font-body text-base md:text-lg text-primary-foreground/90 mb-8 max-w-2xl mx-auto">
-              {project.studentName} learned these investment strategies in our Academy. You can too. Start your journey to real estate success today.
+            <h2 className="font-display text-4xl md:text-5xl font-bold mb-6">Ready to Create Your Success Story?</h2>
+            <p className="font-body text-lg text-primary-foreground/90 mb-10 max-w-2xl mx-auto">
+              {project.studentName} transformed their financial future using these strategies. You can too. Join our academy and start your real estate investment journey today.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="https://blackhaus.kajabi.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-accent text-accent-foreground px-8 py-3 rounded-lg font-semibold hover:bg-secondary transition-all hover:scale-105"
-              >
-                Enroll in Academy
-              </a>
-              <Link
-                href="/projects"
-                className="border border-primary-foreground text-primary-foreground px-8 py-3 rounded-lg font-semibold hover:bg-white/10 transition-colors"
-              >
-                View All Projects
-              </Link>
-            </div>
+            <a
+              href="/academy"
+              className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-8 py-4 rounded-lg font-display font-bold hover:bg-secondary transition-colors"
+            >
+              Explore Programs
+              <ArrowRight size={20} />
+            </a>
           </div>
         </section>
       </main>
