@@ -34,25 +34,6 @@ export default function Projects() {
         {/* Projects Gallery */}
         <ProjectsListing />
 
-        {/* Portfolio Stats */}
-        <section className="py-20 md:py-28 bg-card border-t border-border/50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-              {[
-                { number: '120+', label: 'Properties Developed' },
-                { number: '$500M+', label: 'Total Project Value' },
-                { number: '32%', label: 'Average ROI' },
-                { number: '850+', label: 'Units Developed' }
-              ].map((stat, idx) => (
-                <div key={idx} className="text-center">
-                  <div className="font-display text-4xl md:text-5xl font-bold text-accent mb-3">{stat.number}</div>
-                  <p className="font-body text-foreground/70 text-sm uppercase tracking-wider">{stat.label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* CTA Section */}
         <section className="py-20 md:py-28 bg-primary text-primary-foreground">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
