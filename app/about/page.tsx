@@ -69,8 +69,8 @@ export default function About() {
                     "We measure success not just by our growth, but by the positive impact we create in our students&apos; lives.",
                 },
               ].map((value, idx) => (
-                <div key={idx} className="bg-background rounded-lg p-8">
-                  <h3 className="font-display text-2xl font-bold mb-3 text-accent">{value.title}</h3>
+                <div key={idx} className="bg-background rounded-xl p-8 border border-border/50 hover:border-accent/40 hover:shadow-xl hover:shadow-accent/10 hover:-translate-y-1 transition-all duration-300 group">
+                  <h3 className="font-display text-2xl font-bold mb-3 text-accent group-hover:text-accent/90 transition-colors">{value.title}</h3>
                   <p className="font-body text-foreground/70">{value.description}</p>
                 </div>
               ))}
@@ -88,26 +88,40 @@ export default function About() {
                 {
                   name: "James Peterson",
                   title: "Founder & CEO",
-                  bio: "15+ years in real estate development with $2.5B+ in projects completed.",
+                  location: "Austin, TX",
+                  bio: "With 15+ years in real estate development and $2.5B+ in projects completed, James founded Blackhaus University to share the strategies that transformed his career. He specializes in ground-up construction and has developed over 200 single-family homes across Texas. James is passionate about teaching investors how to scale from fix-and-flip to new construction development.",
+                  expertise: ["New Construction", "Land Development", "Scaling Strategy"],
                 },
                 {
                   name: "Sarah Chen",
                   title: "Director of Curriculum",
-                  bio: "Former commercial real estate analyst with expertise in market analysis and strategy.",
+                  location: "Denver, CO",
+                  bio: "A former commercial real estate analyst at CBRE, Sarah brings institutional-level market analysis expertise to our curriculum. She has personally analyzed over $500M in real estate transactions and now focuses on translating complex investment concepts into actionable strategies for our students. Sarah holds an MBA from Wharton with a concentration in Real Estate.",
+                  expertise: ["Market Analysis", "Financial Modeling", "Due Diligence"],
                 },
                 {
                   name: "Marcus Johnson",
                   title: "Head of Student Success",
-                  bio: "Passionate about helping students achieve their real estate investing goals.",
+                  location: "Atlanta, GA",
+                  bio: "Marcus started as a Blackhaus student and closed his first deal within 90 days of joining. Now with a portfolio of 12 rental properties, he leads our student success team to ensure every member gets the support they need. He personally mentors students through their first deals and hosts weekly Q&A sessions for the community.",
+                  expertise: ["Student Mentorship", "Rental Portfolio", "First Deal Coaching"],
                 },
               ].map((member, idx) => (
-                <div key={idx} className="bg-card rounded-lg p-8 text-center">
-                  <div className="w-24 h-24 bg-accent/20 rounded-full mx-auto mb-4 flex items-center justify-center">
-                    <span className="text-4xl">👤</span>
+                <div key={idx} className="bg-card rounded-xl p-8 border border-border/50 hover:border-accent/40 hover:shadow-xl hover:shadow-accent/10 hover:-translate-y-1 transition-all duration-300 group">
+                  <div className="w-20 h-20 bg-gradient-to-br from-accent/30 to-primary/30 rounded-xl mx-auto mb-5 flex items-center justify-center group-hover:from-accent/40 group-hover:to-primary/40 transition-colors">
+                    <span className="font-display text-2xl font-bold text-accent">{member.name.split(' ').map(n => n[0]).join('')}</span>
                   </div>
-                  <h3 className="font-display text-xl font-bold mb-2">{member.name}</h3>
-                  <p className="font-body text-accent font-semibold mb-2">{member.title}</p>
-                  <p className="font-body text-foreground/70 text-sm">{member.bio}</p>
+                  <h3 className="font-display text-xl font-bold mb-1 text-center group-hover:text-accent transition-colors">{member.name}</h3>
+                  <p className="font-body text-accent font-semibold mb-1 text-center">{member.title}</p>
+                  <p className="font-body text-foreground/50 text-xs mb-4 text-center">{member.location}</p>
+                  <p className="font-body text-foreground/70 text-sm leading-relaxed mb-4">{member.bio}</p>
+                  <div className="flex flex-wrap gap-2 justify-center">
+                    {member.expertise.map((skill, i) => (
+                      <span key={i} className="text-xs bg-accent/10 text-accent px-2.5 py-1 rounded-full font-semibold">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>

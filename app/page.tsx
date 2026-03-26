@@ -42,7 +42,7 @@ export default function Home() {
           </h1>
           
           <p className="font-body text-lg md:text-xl text-white/90 mb-12 max-w-3xl mx-auto text-balance leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-both" style={{ animationDelay: '200ms' }}>
-            Master the -step methodology trusted by successful real estate investors. Learn from industry experts and join a thriving community across North America.
+            Master the 5-steps of methodology trusted by successful real estate investors. Learn from industry experts and join a thriving community across North America.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-both" style={{ animationDelay: '300ms' }}>
