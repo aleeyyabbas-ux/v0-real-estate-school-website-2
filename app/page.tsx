@@ -104,13 +104,13 @@ export default function Home() {
               },
               {
                 step: 2,
-                title: "Property Evaluation",
-                description: "Master the skills to analyze properties, calculate returns, and spot investment opportunities"
+                title: "Financing Strategy",
+                description: "Understand financing options, leverage, and capital structuring for maximum ROI"
               },
               {
                 step: 3,
-                title: "Financing Strategy",
-                description: "Understand financing options, leverage, and capital structuring for maximum ROI"
+                title: "Property Evaluation",
+                description: "Master the skills to analyze properties, calculate returns, and spot investment opportunities"
               },
               {
                 step: 4,
