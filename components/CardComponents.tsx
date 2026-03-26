@@ -22,7 +22,7 @@ export function CourseCard({
   isMasteryBundle = false,
 }: CourseCardProps) {
   return (
-    <div className={`group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border flex flex-col h-full ${isMasteryBundle ? 'border-accent/40 shadow-lg' : 'border-border/50 hover:border-accent/30'}`}>
+    <div className={`group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-2xl hover:shadow-accent/10 hover:-translate-y-2 transition-all duration-300 border flex flex-col h-full ${isMasteryBundle ? 'border-accent/40 shadow-lg shadow-accent/5' : 'border-border/50 hover:border-accent/40'}`}>
       <div className="relative h-48 w-full overflow-hidden bg-gradient-to-br from-primary/10 to-accent/10 flex-shrink-0">
         <Image
           src={image}
@@ -85,7 +85,7 @@ export function ProjectCard({
   image,
 }: ProjectCardProps) {
   return (
-    <div className="group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-border/50 hover:border-accent/30">
+    <div className="group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-2xl hover:shadow-accent/10 hover:-translate-y-2 transition-all duration-300 border border-border/50 hover:border-accent/40">
       <div className="relative h-48 w-full overflow-hidden bg-gradient-to-br from-primary/10 to-accent/10">
         <Image
           src={image}
@@ -93,6 +93,7 @@ export function ProjectCard({
           fill
           className="object-cover group-hover:scale-110 transition-transform duration-500"
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
       </div>
       <div className="p-4">
         <h3 className="font-display text-lg font-bold mb-2 group-hover:text-accent transition-colors">{studentName}</h3>
@@ -138,7 +139,7 @@ export function BlogCard({
 }: BlogCardProps) {
   return (
     <Link href={`/blog/${slug}`}>
-      <div className="group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 cursor-pointer border border-border/50 hover:border-accent/30">
+      <div className="group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-2xl hover:shadow-accent/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer border border-border/50 hover:border-accent/40">
         <div className="relative h-48 w-full overflow-hidden bg-gradient-to-br from-primary/10 to-accent/10">
           <Image
             src={image}
@@ -146,6 +147,7 @@ export function BlogCard({
             fill
             className="object-cover group-hover:scale-110 transition-transform duration-500"
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
         </div>
         <div className="p-4">
           <div className="flex items-center gap-2 mb-2 flex-wrap">

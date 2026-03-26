@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
 
@@ -21,11 +22,16 @@ export function Navigation() {
           {/* Logo */}
           <Link 
             href="/" 
-            className="flex items-center gap-2 hover:opacity-80 transition-opacity"
+            className="flex items-center gap-3 hover:opacity-90 transition-opacity"
             aria-label="Blackhaus University home"
           >
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-              <span className="text-primary-foreground font-display font-bold text-lg">B</span>
+            <div className="relative w-10 h-10 rounded-lg overflow-hidden">
+              <Image 
+                src="/images/blackhaus-logo.jpg" 
+                alt="Blackhaus University" 
+                fill 
+                className="object-cover"
+              />
             </div>
             <span className="font-display font-bold text-xl text-primary hidden sm:inline">
               Blackhaus University

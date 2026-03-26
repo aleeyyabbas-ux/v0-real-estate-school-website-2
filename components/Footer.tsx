@@ -1,6 +1,8 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
+import { Instagram, Youtube, Linkedin, Facebook } from 'lucide-react'
 
 export function Footer() {
   return (
@@ -9,13 +11,57 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-5 gap-8 mb-12">
           {/* Brand */}
           <div>
-            <div className="w-10 h-10 rounded-lg bg-accent/20 flex items-center justify-center mb-4">
-              <span className="font-display font-bold text-lg text-accent">B</span>
+            <div className="relative w-12 h-12 rounded-lg overflow-hidden mb-4">
+              <Image 
+                src="/images/blackhaus-logo.jpg" 
+                alt="Blackhaus University" 
+                fill 
+                className="object-cover"
+              />
             </div>
             <h3 className="font-display font-bold text-lg mb-3">Blackhaus</h3>
-            <p className="font-body text-sm text-primary-foreground/80 leading-relaxed">
+            <p className="font-body text-sm text-primary-foreground/80 leading-relaxed mb-6">
               Master real estate investing and new construction with industry experts.
             </p>
+            {/* Social Media Links */}
+            <div className="flex gap-3">
+              <a 
+                href="https://instagram.com/blackhausuniversity" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-lg bg-primary-foreground/10 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-all duration-300 hover:scale-110"
+                aria-label="Follow us on Instagram"
+              >
+                <Instagram size={18} />
+              </a>
+              <a 
+                href="https://youtube.com/@blackhausuniversity" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-lg bg-primary-foreground/10 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-all duration-300 hover:scale-110"
+                aria-label="Subscribe on YouTube"
+              >
+                <Youtube size={18} />
+              </a>
+              <a 
+                href="https://linkedin.com/company/blackhausuniversity" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-lg bg-primary-foreground/10 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-all duration-300 hover:scale-110"
+                aria-label="Connect on LinkedIn"
+              >
+                <Linkedin size={18} />
+              </a>
+              <a 
+                href="https://facebook.com/blackhausuniversity" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-lg bg-primary-foreground/10 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-all duration-300 hover:scale-110"
+                aria-label="Like us on Facebook"
+              >
+                <Facebook size={18} />
+              </a>
+            </div>
           </div>
 
           {/* Quick Links */}

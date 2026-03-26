@@ -18,14 +18,22 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <Navigation />
 
-      {/* Hero Section with Gold Accent Text & Navy Background */}
-      <section className="relative w-full min-h-[calc(100vh-80px)] flex items-center justify-center overflow-hidden bg-primary">
-        {/* Animated Mesh Gradient Background */}
-        <div className="absolute inset-0 mesh-gradient opacity-20"></div>
+      {/* Hero Section with Background Image */}
+      <section className="relative w-full min-h-[calc(100vh-80px)] flex items-center justify-center overflow-hidden">
+        {/* Hero Background Image */}
+        <Image
+          src="/images/hero-property.jpg"
+          alt="Luxury investment property"
+          fill
+          className="object-cover"
+          priority
+        />
+        {/* Dark Overlay for Text Readability */}
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/85 to-primary/70"></div>
         
         {/* Decorative Elements */}
         <div className="absolute top-20 left-10 w-72 h-72 bg-accent/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-10 w-72 h-72 bg-primary/50 rounded-full blur-3xl animate-pulse delay-700"></div>
+        <div className="absolute bottom-20 right-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl animate-pulse delay-700"></div>
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-12">
           <h1 className="font-display text-6xl md:text-7xl lg:text-8xl font-bold text-white mb-6 text-balance leading-tight animate-in fade-in slide-in-from-top-8 duration-700 fill-mode-both" style={{ animationDelay: '100ms' }}>
@@ -193,6 +201,57 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Meet Your Instructors */}
+      <section className="py-16 md:py-24 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="font-display text-3xl md:text-4xl font-bold mb-3">Meet Your Instructors</h2>
+            <p className="font-body text-base text-foreground/70 max-w-2xl mx-auto">
+              Learn from industry veterans who have built successful real estate portfolios
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {[
+              {
+                name: "Marcus Williams",
+                title: "Senior Real Estate Instructor",
+                image: "/images/instructor-1.jpg",
+                bio: "With over 15 years in real estate development and $50M+ in successful deals, Marcus brings hands-on expertise to every lesson.",
+                expertise: ["Fix & Flip", "Commercial Development", "Portfolio Strategy"]
+              },
+              {
+                name: "Elena Rodriguez",
+                title: "Investment Strategy Director",
+                image: "/images/instructor-2.jpg",
+                bio: "Former Wall Street analyst turned real estate investor, Elena specializes in market analysis and financial modeling for optimal returns.",
+                expertise: ["Market Analysis", "Financing", "Risk Management"]
+              }
+            ].map((instructor, idx) => (
+              <div key={idx} className="bg-card rounded-xl p-8 border border-border/50 hover:border-accent/30 hover:shadow-xl transition-all duration-300 group hover:-translate-y-1">
+                <div className="flex flex-col sm:flex-row gap-6 items-start">
+                  <div className="relative w-24 h-24 rounded-xl overflow-hidden flex-shrink-0 border-2 border-accent/30 group-hover:border-accent transition-colors duration-300">
+                    <Image src={instructor.image} alt={instructor.name} fill className="object-cover" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="font-display font-bold text-xl mb-1 group-hover:text-accent transition-colors">{instructor.name}</h3>
+                    <p className="font-body text-sm text-accent mb-3">{instructor.title}</p>
+                    <p className="font-body text-sm text-foreground/70 mb-4 leading-relaxed">{instructor.bio}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {instructor.expertise.map((skill, i) => (
+                        <span key={i} className="text-xs bg-accent/10 text-accent px-3 py-1 rounded-full font-semibold">
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Testimonials Section */}
       <section className="py-16 md:py-24 bg-primary text-primary-foreground">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -205,32 +264,40 @@ export default function Home() {
               {
                 name: "Sarah Johnson",
                 role: "Real Estate Investor",
+                image: "/images/student-sarah.jpg",
                 testimonial: "Blackhaus University changed my approach to investing. The methodical approach and expert guidance helped me close my first deal within 3 months.",
                 rating: 5
               },
               {
                 name: "Michael Chen",
                 role: "Property Developer",
+                image: "/images/student-michael.jpg",
                 testimonial: "The construction development course was incredibly detailed. I've already applied these strategies to my current project with amazing results.",
                 rating: 5
               },
               {
                 name: "Jessica Martinez",
                 role: "Portfolio Manager",
+                image: "/images/student-jessica.jpg",
                 testimonial: "Outstanding education and support. The community aspect is what sets Blackhaus apart. I've built valuable partnerships through the platform.",
                 rating: 5
               }
             ].map((testimonial, idx) => (
-              <div key={idx} className="bg-primary-foreground/10 backdrop-blur-sm rounded-lg p-6 border border-primary-foreground/20">
+              <div key={idx} className="bg-primary-foreground/10 backdrop-blur-sm rounded-xl p-6 border border-primary-foreground/20 hover:border-accent/40 hover:bg-primary-foreground/15 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
                 <div className="flex gap-1 mb-4">
                   {[...Array(testimonial.rating)].map((_, i) => (
                     <span key={i} className="text-accent text-lg">★</span>
                   ))}
                 </div>
-                <p className="font-body text-sm text-primary-foreground/90 mb-4 leading-relaxed">{testimonial.testimonial}</p>
-                <div>
-                  <p className="font-display font-semibold text-primary-foreground">{testimonial.name}</p>
-                  <p className="font-body text-xs text-primary-foreground/70">{testimonial.role}</p>
+                <p className="font-body text-sm text-primary-foreground/90 mb-6 leading-relaxed">{testimonial.testimonial}</p>
+                <div className="flex items-center gap-4">
+                  <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-accent/50">
+                    <Image src={testimonial.image} alt={testimonial.name} fill className="object-cover" />
+                  </div>
+                  <div>
+                    <p className="font-display font-semibold text-primary-foreground">{testimonial.name}</p>
+                    <p className="font-body text-xs text-primary-foreground/70">{testimonial.role}</p>
+                  </div>
                 </div>
               </div>
             ))}
