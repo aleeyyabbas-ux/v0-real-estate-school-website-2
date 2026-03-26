@@ -14,6 +14,14 @@ export default function GlossaryPage() {
       definition: 'The purchase of a real estate property, including all due diligence and negotiations required to complete the purchase.'
     },
     {
+      term: 'ARV (After Repair Value)',
+      definition: 'The estimated value of a property after all renovations and repairs have been completed.'
+    },
+    {
+      term: 'BRRRR Strategy',
+      definition: 'Buy, Rehab, Rent, Refinance, Repeat - a real estate investment strategy for building a rental portfolio with recycled capital.'
+    },
+    {
       term: 'Cap Rate (Capitalization Rate)',
       definition: 'The ratio of a property\'s annual net income to its purchase price. Used to estimate potential return on investment.'
     },
@@ -22,12 +30,32 @@ export default function GlossaryPage() {
       definition: 'The net amount of cash moving in and out of an investment property. Positive cash flow means more money coming in than going out.'
     },
     {
+      term: 'Comps (Comparables)',
+      definition: 'Recently sold properties similar in size, location, and condition used to determine the market value of a property.'
+    },
+    {
+      term: 'Due Diligence',
+      definition: 'The investigation and analysis of a property before purchase, including inspections, title searches, and financial review.'
+    },
+    {
+      term: 'Equity',
+      definition: 'The difference between the market value of a property and the amount owed on any mortgages or liens against it.'
+    },
+    {
       term: 'Fix-and-Flip',
       definition: 'A real estate investment strategy where an investor purchases an undervalued property, renovates it, and sells it for a profit.'
     },
     {
+      term: 'Hard Money Loan',
+      definition: 'A short-term loan from private lenders used for real estate investments, typically with higher interest rates and asset-based approval.'
+    },
+    {
       term: 'Leverage',
       definition: 'Using borrowed money (debt) to purchase an investment property to increase potential returns on the investment.'
+    },
+    {
+      term: 'LTV (Loan-to-Value)',
+      definition: 'A ratio comparing the loan amount to the appraised value of the property, expressed as a percentage.'
     },
     {
       term: 'NOI (Net Operating Income)',
@@ -38,8 +66,16 @@ export default function GlossaryPage() {
       definition: 'An increase in the value of a real estate property over time due to market conditions and improvements.'
     },
     {
+      term: 'Rehab',
+      definition: 'The process of renovating or repairing a property to increase its value and/or make it suitable for occupancy.'
+    },
+    {
       term: 'ROI (Return on Investment)',
       definition: 'The profit generated from an investment expressed as a percentage of the total amount invested.'
+    },
+    {
+      term: 'Scope of Work',
+      definition: 'A detailed document outlining all the renovation work to be completed on a property, including materials and costs.'
     },
     {
       term: 'Syndication',
@@ -48,6 +84,10 @@ export default function GlossaryPage() {
     {
       term: 'Tenant',
       definition: 'The person or entity that leases and occupies a rental property from the owner (landlord).'
+    },
+    {
+      term: 'Wholesaling',
+      definition: 'A strategy where an investor contracts a property and assigns that contract to another buyer for a fee without taking ownership.'
     },
   ].sort((a, b) => a.term.localeCompare(b.term))
 
